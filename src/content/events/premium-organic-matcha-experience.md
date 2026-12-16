@@ -1,7 +1,7 @@
 ---
 title: "Premium Organic Matcha Experience"
-start: "2026-08-27T14:30:00+10:00"
-end: "2026-08-27T16:00:00+10:00"
+start: "2026-08-27T14:30"
+end: "2026-08-27T16:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

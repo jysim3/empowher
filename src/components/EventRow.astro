@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { eventTimeZone } from '../lib/event-time';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 
 const { event } = Astro.props;
 const { data, id } = event;
-const timeZone = data.locality === 'Hong Kong' ? 'Asia/Hong_Kong' : 'Australia/Sydney';
+const timeZone = eventTimeZone(data.locality);
 const dateParts = data.start
   ? new Intl.DateTimeFormat('en-AU', {
       day: '2-digit',

@@ -1,7 +1,7 @@
 ---
 title: "Women's Self Defence Class Every Thursday"
-start: "2026-06-25T18:30:00+10:00"
-end: "2026-06-25T20:30:00+10:00"
+start: "2026-06-25T18:30"
+end: "2026-06-25T20:30"
 venue: "Yang Ving Tsun Academy"
 locality: "Homebush West"
 address: "suit 1/8 Henley Rd, Homebush West NSW 2140, Australia"

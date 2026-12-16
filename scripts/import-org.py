@@ -320,7 +320,7 @@ def import_sponsors(force: bool) -> int:
         name = SPONSOR_NAMES.get(alt)
         if not name: continue
         order += 1
-        text = "\n".join(["---", f"name: {yaml(name)}", f"order: {order}", f"sourceImage: {yaml(url)}", f"logoAlt: {yaml(name)}", "---"])
+        text = "\n".join(["---", f"name: {yaml(name)}", f"order: {order}", f"sourceImage: {yaml(url)}", "---"])
         count += write(f"sponsors/{order:02d}-{slug(name)}.md", text, force)
     return count
 

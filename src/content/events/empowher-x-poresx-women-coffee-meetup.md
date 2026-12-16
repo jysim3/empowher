@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER x PoresX Women Coffee Meetup"
-start: "2025-03-05T10:00:00+11:00"
-end: "2025-03-05T11:30:00+11:00"
+start: "2025-03-05T10:00"
+end: "2025-03-05T11:30"
 venue: "Macquarie Park"
 locality: "Macquarie Park"
 address: "Shop 1020A/197 Herring Rd, Macquarie Park NSW 2113, Australia"

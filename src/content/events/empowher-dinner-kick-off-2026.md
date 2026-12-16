@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Dinner! Kick off 2026!"
-start: "2026-01-30T18:30:00+11:00"
-end: "2026-01-30T20:30:00+11:00"
+start: "2026-01-30T18:30"
+end: "2026-01-30T20:30"
 venue: "Croatian Club Ltd Concord"
 locality: "Concord"
 address: "1 Nullawarra Ave, Concord NSW 2137, Australia"

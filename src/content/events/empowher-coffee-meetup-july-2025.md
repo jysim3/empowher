@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Coffee Meetup JULY 2025"
-start: "2025-07-26T10:00:00+10:00"
-end: "2025-07-26T11:30:00+10:00"
+start: "2025-07-26T10:00"
+end: "2025-07-26T11:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

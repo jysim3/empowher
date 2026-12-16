@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Ladies Night-Happy Hour"
-start: "2024-07-17T18:00:00+10:00"
-end: "2024-07-17T20:00:00+10:00"
+start: "2024-07-17T18:00"
+end: "2024-07-17T20:00"
 venue: "Wentworth Point"
 locality: "Wentworth Point"
 address: "327/5 Footbridge Bvd, Wentworth Point NSW 2127, Australia"

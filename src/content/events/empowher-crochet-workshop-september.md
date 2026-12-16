@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Crochet Workshop: Stitch for a Cause!"
-start: "2026-09-03T13:00:00+10:00"
-end: "2026-09-03T16:00:00+10:00"
+start: "2026-09-03T13:00"
+end: "2026-09-03T16:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

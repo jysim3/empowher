@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Business Lunch Networking"
-start: "2026-03-06T11:30:00+11:00"
-end: "2026-03-06T14:30:00+11:00"
+start: "2026-03-06T11:30"
+end: "2026-03-06T14:30"
 venue: "Location is TBD"
 locality: "Sydney"
 address: "Location is TBD"

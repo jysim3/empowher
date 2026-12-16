@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Tea Meetup May 2026"
-start: "2026-05-16T10:30:00+10:00"
-end: "2026-05-16T11:30:00+10:00"
+start: "2026-05-16T10:30"
+end: "2026-05-16T11:30"
 venue: "Bloom Naturals Lifestyle"
 locality: "Kogarah"
 address: "2/2 Kensington St, Kogarah NSW 2217, Australia"

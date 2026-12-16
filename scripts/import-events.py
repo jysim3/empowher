@@ -71,9 +71,9 @@ def content_lines(text: str) -> list[str]:
     return captured.splitlines()
 
 
-def parse_time(raw: str, hong_kong: bool) -> tuple[str | None, str | None, bool]:
+def parse_time(raw: str, hong_kong: bool) -> tuple[str | None, str | None]:
     if raw == "Date and time is TBD":
-        return None, None, True
+        return None, None
     match = DATE_RE.fullmatch(raw)
     if not match:
         raise ValueError(f"unrecognised date: {raw!r}")
@@ -86,7 +86,7 @@ def parse_time(raw: str, hong_kong: bool) -> tuple[str | None, str | None, bool]
     end = datetime.combine(base.date(), end_time, zone)
     if end <= start:
         end = end + timedelta(days=1)
-    return start.isoformat(), end.isoformat(), False
+    return start.strftime("%Y-%m-%dT%H:%M"), end.strftime("%Y-%m-%dT%H:%M")
 
 
 def clean_title(title: str) -> str:
@@ -338,7 +338,7 @@ def parse_event(path: Path, use_rich_content: bool = True) -> dict[str, object]:
         raise ValueError("missing Time & Location values")
     raw_date, raw_location = time_location[0].strip(), time_location[1].strip()
     hong_kong = raw_location.endswith("Hong Kong")
-    start, end, date_tbd = parse_time(raw_date, hong_kong)
+    start, end = parse_time(raw_date, hong_kong)
     venue, locality, address = location_parts(raw_location)
 
     after_title = lines.index(next(line for line in lines if line.startswith("## "))) + 1
@@ -362,7 +362,7 @@ def parse_event(path: Path, use_rich_content: bool = True) -> dict[str, object]:
     image_match = re.search(r"^- (https?://\S+)(?: — alt: (.*))?$", images, re.M)
     return {
         "slug": slug, "title": title, "start": start, "end": end,
-        "dateTbd": date_tbd, "venue": venue, "locality": locality,
+        "venue": venue, "locality": locality,
         "address": address, "summary": summary,
         "registrationUrl": WIX_EVENT_BASE + slug, "status": status,
         "sourceImage": image_match.group(1) if image_match else None,
@@ -378,12 +378,12 @@ def split_frontmatter(text: str) -> tuple[str, str]:
 
 
 def frontmatter(event: dict[str, object], image_path: str | None = None) -> str:
-    order = ["title", "start", "end", "dateTbd", "venue", "locality", "address", "summary",
+    order = ["title", "start", "end", "venue", "locality", "address", "summary",
              "registrationUrl", "status", "sourceImage", "imageAlt"]
     lines = ["---"]
     for key in order:
         value = event.get(key)
-        if value is None or (key == "dateTbd" and not value):
+        if value is None:
             continue
         rendered = "true" if value is True else json.dumps(value, ensure_ascii=False)
         lines.append(f"{key}: {rendered}")
@@ -408,17 +408,15 @@ def import_content(force: bool) -> int:
             file=sys.stderr,
         )
     events = [parse_event(path, use_rich_content=html_available) for path in capture_files()]
-    expected = {f"{event['slug']}.md" for event in events}
-    for path in CONTENT_DIR.glob("*.md"):
-        if path.name not in expected:
-            path.unlink()
     written = 0
     for event in events:
         target = CONTENT_DIR / f"{event['slug']}.md"
+        if target.exists() and not force:
+            continue  # the site manager may have edited it in Pages CMS
         old = target.read_text(encoding="utf-8") if target.exists() else ""
         _, old_body = split_frontmatter(old)
         preserve_for_missing_html = not html_available and bool(old)
-        body = event["body"] if (force or not old) and not preserve_for_missing_html else old_body.rstrip()
+        body = event["body"] if not preserve_for_missing_html else old_body.rstrip()
         image_path = existing_image(old)
         new = frontmatter(event, image_path) + "\n\n" + str(body).rstrip() + "\n"
         if new != old:
@@ -464,8 +462,9 @@ def download_images() -> int:
     downloaded = 0
     for event in (parse_event(path) for path in capture_files()):
         source = event.get("sourceImage")
-        if not source:
-            continue
+        content = CONTENT_DIR / f"{event['slug']}.md"
+        if not source or not content.exists() or existing_image(content.read_text(encoding="utf-8")):
+            continue  # nothing to attach, or the event already has a photo
         suffix = Path(urlparse(str(source).split("/v1/", 1)[0]).path).suffix.lower() or ".jpg"
         target = ASSET_DIR / f"{event['slug']}{suffix}"
         existing = sorted(ASSET_DIR.glob(f"{event['slug']}.*"))
@@ -482,11 +481,11 @@ def download_images() -> int:
             partial.replace(target)
             downloaded += 1
             target = as_jpeg(target)
-        content = CONTENT_DIR / f"{event['slug']}.md"
         old = content.read_text(encoding="utf-8")
-        _, body = split_frontmatter(old)
         relative = f"../../assets/events/{target.name}"
-        content.write_text(frontmatter(event, relative) + "\n\n" + body.rstrip() + "\n", encoding="utf-8")
+        # Add only the photo, so edits made in Pages CMS stay.
+        without = re.sub(r"^image:.*\n", "", old, count=1, flags=re.M)
+        content.write_text(without.replace("\n---\n", f"\nimage: {json.dumps(relative)}\n---\n", 1), encoding="utf-8")
     print(f"Downloaded {downloaded} images.")
     return 0
 
@@ -494,8 +493,8 @@ def download_images() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
-    content = subparsers.add_parser("content", help="write or refresh event Markdown from the capture")
-    content.add_argument("--force", action="store_true", help="replace existing Markdown bodies")
+    content = subparsers.add_parser("content", help="write missing event Markdown from the capture")
+    content.add_argument("--force", action="store_true", help="replace existing captured events, including edits made in Pages CMS")
     subparsers.add_parser("images", help="download missing Wix images and attach them to content")
     args = parser.parse_args()
     try:

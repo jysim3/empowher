@@ -1,7 +1,7 @@
 ---
 title: "Yoga for Women's Self-Care"
-start: "2024-08-25T10:00:00+10:00"
-end: "2024-08-25T11:00:00+10:00"
+start: "2024-08-25T10:00"
+end: "2024-08-25T11:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

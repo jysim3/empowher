@@ -1,7 +1,7 @@
 ---
 title: "Empowering Wellness Expo: A Fun Day for the Whole Family!"
-start: "2026-09-26T10:00:00+10:00"
-end: "2026-09-26T16:00:00+10:00"
+start: "2026-09-26T10:00"
+end: "2026-09-26T16:00"
 venue: "The Connection - Rhodes"
 locality: "Rhodes"
 address: "30 Shoreline Dr, Rhodes NSW 2138, Australia"

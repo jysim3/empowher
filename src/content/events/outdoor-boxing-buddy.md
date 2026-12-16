@@ -1,7 +1,7 @@
 ---
 title: "Outdoor Boxing Buddy"
-start: "2024-07-21T11:00:00+10:00"
-end: "2024-07-21T11:45:00+10:00"
+start: "2024-07-21T11:00"
+end: "2024-07-21T11:45"
 venue: "Outdoor Boxing Buddy for Women"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

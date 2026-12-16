@@ -1,7 +1,7 @@
 ---
 title: "SOLD OUT-EmpowHER Coffee Meetup June 2026"
-start: "2026-06-27T09:30:00+10:00"
-end: "2026-06-27T11:00:00+10:00"
+start: "2026-06-27T09:30"
+end: "2026-06-27T11:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

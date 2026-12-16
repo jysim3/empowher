@@ -1,7 +1,7 @@
 ---
 title: "The Magnetic Manifestor: Create your most LIMITLESS life in 2026"
-start: "2026-02-21T09:30:00+11:00"
-end: "2026-02-21T11:30:00+11:00"
+start: "2026-02-21T09:30"
+end: "2026-02-21T11:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

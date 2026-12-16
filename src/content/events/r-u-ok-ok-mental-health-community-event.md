@@ -1,7 +1,7 @@
 ---
 title: "R U OK OK? Mental Health Community Event"
-start: "2026-10-15T18:30:00+08:00"
-end: "2026-10-15T20:30:00+08:00"
+start: "2026-10-15T18:30"
+end: "2026-10-15T20:30"
 venue: "Soho House Hong Kong"
 locality: "Hong Kong"
 address: "33 Des Voeux Rd W, Sheung Wan, Hong Kong Island, Hong Kong"

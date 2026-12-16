@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Xmas Party"
-start: "2025-12-07T18:00:00+11:00"
-end: "2025-12-07T20:00:00+11:00"
+start: "2025-12-07T18:00"
+end: "2025-12-07T20:00"
 venue: "Rhodes"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

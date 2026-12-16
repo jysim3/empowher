@@ -1,7 +1,7 @@
 ---
 title: "EmpowHer Coffee MEETUP"
-start: "2024-09-28T09:30:00+10:00"
-end: "2024-09-28T11:00:00+10:00"
+start: "2024-09-28T09:30"
+end: "2024-09-28T11:00"
 venue: "Rhodes"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

@@ -45,7 +45,7 @@ The parent explores, resolves ambiguity, dispatches, reviews and verifies. Codex
 
 Use `python3 scripts/board.py` for `jysim3/empowher`. Every commit on a non-`main` branch includes the exact `Board:`, `Item:` and `Closes:` footer printed by `python3 scripts/board.py commit-link <item>`.
 
-Work never lands directly on `main`. Branch from it as `feat/<n>-short-slug` or `fix/<n>-short-slug`, rebase on `origin/main`, open a PR and squash-merge. The parent Claude Code session alone commits, pushes, runs networked commands and changes git configuration.
+Developer and agent work never lands directly on `main`; only content saves from the Pages CMS editing screen do, so fetch before branching. Branch from it as `feat/<n>-short-slug` or `fix/<n>-short-slug`, rebase on `origin/main`, open a PR and squash-merge. The parent Claude Code session alone commits, pushes, runs networked commands and changes git configuration.
 
 Independent code review asks whether the diff is correct. A persona round asks whether the affected person would want the change. Neither replaces inspecting the screenshot report.
 
@@ -70,6 +70,7 @@ Publish pages and screenshot reports with `~/Documents/reports/publish-page.sh e
 
 ## Hard guardrails
 
+- Change `.pages.yml` and the matching schema in `src/content.config.ts` together.
 - Never create project files in the home directory or `/tmp`; use the session scratchpad for temporary work and this repo for durable work.
 - Never track names, addresses, tokens or secrets. Public information already on the public EmpowHER site may be used.
 - Commits and pushes are parent-session only. Every project state change also requires a subagent to update the project index at `~/Documents/projects`.

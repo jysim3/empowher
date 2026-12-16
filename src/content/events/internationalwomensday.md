@@ -1,7 +1,7 @@
 ---
 title: "International Women’s Day 2026 Lunch | Sydney"
-start: "2026-03-12T11:30:00+11:00"
-end: "2026-03-12T14:00:00+11:00"
+start: "2026-03-12T11:30"
+end: "2026-03-12T14:00"
 venue: "Amora Hotel Jamison Sydney"
 locality: "Sydney"
 address: "Level 1, 11 Jamison St, Sydney NSW 2000, Australia"

@@ -1,7 +1,7 @@
 ---
 title: "EmpowHer Women Health and Wellness Workshop"
-start: "2024-10-12T10:30:00+11:00"
-end: "2024-10-12T13:30:00+11:00"
+start: "2024-10-12T10:30"
+end: "2024-10-12T13:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

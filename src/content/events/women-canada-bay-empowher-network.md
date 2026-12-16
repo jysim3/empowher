@@ -1,7 +1,7 @@
 ---
 title: "Women CANada Bay EmpowHer Network"
-start: "2024-04-23T10:00:00+10:00"
-end: "2024-04-23T12:00:00+10:00"
+start: "2024-04-23T10:00"
+end: "2024-04-23T12:00"
 venue: "Merci Boutique"
 locality: "Rhodes"
 address: "Shop 7, 47 Walker Street, Rhodes NSW 2138"

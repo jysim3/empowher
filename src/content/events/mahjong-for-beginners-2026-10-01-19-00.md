@@ -1,7 +1,7 @@
 ---
 title: "Mahjong for Beginners"
-start: "2026-10-01T19:00:00+10:00"
-end: "2026-10-01T23:00:00+10:00"
+start: "2026-10-01T19:00"
+end: "2026-10-01T23:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

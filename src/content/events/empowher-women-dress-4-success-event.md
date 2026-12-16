@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Women - Dress 4 Success Event"
-start: "2025-02-26T18:30:00+11:00"
-end: "2025-02-26T20:30:00+11:00"
+start: "2025-02-26T18:30"
+end: "2025-02-26T20:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

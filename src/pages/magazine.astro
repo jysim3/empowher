@@ -8,9 +8,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Head from '../components/Head.astro';
 import { withBase } from '../lib/url';
+import magazine from '../data/magazine.json';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
+const { comingSoon }: { comingSoon?: string } = magazine;
 const issues = (await getCollection('issues')).sort((a, b) => b.data.issueNumber - a.data.issueNumber);
 const formatMonth = (month: string) => {
   const [year, monthNumber] = month.split('-').map(Number);
@@ -50,7 +52,7 @@ const formatMonth = (month: string) => {
             </li>
           ))}
         </ol>
-        <p class="coming-soon"><span class="label">Coming soon</span> Issue 4 coming soon: 26.11.26</p>
+        {comingSoon && <p class="coming-soon"><span class="label">Coming soon</span> {comingSoon}</p>}
       </section>
     </main>
     <Footer />

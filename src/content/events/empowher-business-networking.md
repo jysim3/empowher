@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Business Networking"
-start: "2026-03-06T18:00:00+11:00"
-end: "2026-03-06T20:00:00+11:00"
+start: "2026-03-06T18:00"
+end: "2026-03-06T20:00"
 venue: "Macquarie Park"
 locality: "Macquarie Park"
 address: "Level 18/388 Lane Cove Rd, Macquarie Park NSW 2113, Australia"

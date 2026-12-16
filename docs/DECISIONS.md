@@ -2,6 +2,8 @@
 
 Format: date, decision, why. Newest first. Read before reversing one.
 
+- **2026-12-16 Pages CMS as the editing screen (trial).** The site manager edits events, sponsors and magazine issues through the hosted free plan of Pages CMS, signing in by email with no GitHub account. Chosen over Sveltia CMS, which normally needs a Git account per editor, and over a return to Wix or WordPress, which means rebuilding the site. Saves commit straight to `main` and publish without review.
+- **2026-12-16 Event times are local wall-clock times.** Event files store `YYYY-MM-DDTHH:MM` with no UTC offset, because the editing form cannot read offsets; `src/lib/event-time.ts` applies Sydney time, or Hong Kong time when the locality is Hong Kong. An event with no `start` shows "Date to be confirmed".
 - **2026-11-24 GitHub Pages preview hosting.** Publish the preview at <https://jysim3.github.io/empowher/> from every push to `main`, make the repository public so Pages can host it without a paid plan, and mark every preview page `noindex, nofollow` until launch. This replaces the hosting-on-hold decision.
 - **2026-11-24 Sourdough workflow and tracked hooks.** GitHub Issues is the only tracker; workflow phases use labels, session state lives in issue comments, and tracked hooks run validation plus commit-footer checks after the parent activates `.githooks`. UI review uses headless-Chromium screenshots published to the private `empowher` reports archive.
 - **2026-11-24 Main with squash merge (decided without you).** Work branches from `main`, lands through pull requests and squash-merges; continuous GitHub Pages deployment is intended after it is configured.

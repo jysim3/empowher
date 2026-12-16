@@ -1,9 +1,18 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { eventTimeZone, localTimeToDate } from "./lib/event-time";
 
 const isoDateTime = z.coerce.date();
+const localDateTime = z.iso
+  .datetime({ local: true, precision: -1 })
+  .refine((value) => !value.endsWith("Z"), "Use local time without Z");
 const webUrl = z.url();
+/** Pages CMS saves an emptied field as "", so treat blanks as not filled in. */
+const withoutBlanks = (entry: unknown) =>
+  entry && typeof entry === "object"
+    ? Object.fromEntries(Object.entries(entry).filter(([, value]) => value !== ""))
+    : entry;
 const issueMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const resourceDate = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().slice(0, 10) : value,
@@ -13,12 +22,11 @@ const resourceDate = z.preprocess(
 const events = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         title: z.string().min(1),
-        start: isoDateTime.optional(),
-        end: isoDateTime.optional(),
-        dateTbd: z.boolean().optional(),
+        start: localDateTime.optional(),
+        end: localDateTime.optional(),
         venue: z.string().min(1),
         locality: z.string().min(1),
         address: z.string().min(1),
@@ -32,9 +40,14 @@ const events = defineCollection({
           .optional(),
       })
       .strict()
-      .refine((event) => Boolean(event.start) !== Boolean(event.dateTbd), {
-        message: "An event needs either a start date or dateTbd: true",
-      }),
+      .transform((event) => {
+        const timeZone = eventTimeZone(event.locality);
+        return {
+          ...event,
+          start: event.start ? localTimeToDate(event.start, timeZone) : undefined,
+          end: event.end ? localTimeToDate(event.end, timeZone) : undefined,
+        };
+      })),
 });
 
 const members = defineCollection({
@@ -85,7 +98,7 @@ const plans = defineCollection({
 const issues = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/issues" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         title: z.string().min(1),
         issueNumber: z.number().int().positive(),
@@ -93,7 +106,7 @@ const issues = defineCollection({
         cover: image(),
         issuuUrl: webUrl,
       })
-      .strict(),
+      .strict()),
 });
 
 const resources = defineCollection({
@@ -179,17 +192,16 @@ const speakers = defineCollection({
 const sponsors = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/sponsors" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         name: z.string().min(1),
         tier: z.string().min(1).optional(),
         order: z.number().int().positive(),
         logo: image().optional(),
         sourceImage: webUrl.optional(),
-        logoAlt: z.string().min(1),
         link: webUrl.optional(),
       })
-      .strict(),
+      .strict()),
 });
 
 const faq = defineCollection({
