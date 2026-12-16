@@ -8,6 +8,8 @@ const previewRoutes = {
   hooks: {
     'astro:config:setup': ({ injectRoute }) => {
       injectRoute({ pattern: '/preview/events/[slug]', entrypoint: './tina/pages/event.astro', prerender: false });
+      injectRoute({ pattern: '/preview/sponsors/[slug]', entrypoint: './tina/pages/sponsors.astro', prerender: false });
+      injectRoute({ pattern: '/preview/magazine/[...slug]', entrypoint: './tina/pages/magazine.astro', prerender: false });
       injectRoute({ pattern: '/tina-island/[name]', entrypoint: './tina/pages/island.ts', prerender: false });
     },
   },

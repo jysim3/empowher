@@ -1,0 +1,16 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import MagazineIssues from '../../src/components/MagazineIssues.astro';
+import OrgPage from '../../src/components/OrgPage.astro';
+import { getMagazine } from '../data';
+import { islands } from '../islands';
+
+export const prerender = false;
+const slug = Astro.params.slug ?? '';
+const magazine = await getMagazine(slug);
+---
+<OrgPage title="EmpowHER Magazine" label="Read, grow, connect">
+  <TinaIsland name="magazine" wrapper={islands.magazine.wrapper} params={{ slug }} primary>
+    <MagazineIssues {...magazine} />
+  </TinaIsland>
+</OrgPage>

@@ -1,16 +1,29 @@
-import { requestWithMetadata } from '@tinacms/astro/data';
 import type { IslandRegistry } from '@tinacms/astro/experimental';
-import client from './__generated__/client';
+import MagazineIssues from '../src/components/MagazineIssues.astro';
+import SponsorGrid from '../src/components/SponsorGrid.astro';
+import { getEvent, getMagazine, getSponsors } from './data';
 import EventPreview from './EventPreview.astro';
 
-export const getEvent = (slug: string) =>
-  requestWithMetadata(client.queries.events({ relativePath: `${slug}.md` }), { priority: 'primary' });
+const slugOf = (params: URLSearchParams) => params.get('slug') ?? '';
+const section = { tag: 'section', className: 'section' };
 
-export const islands: IslandRegistry = {
+export const islands = {
   event: {
-    fetch: (_request, params) => getEvent(params.get('slug') ?? ''),
+    fetch: (_request, params) => getEvent(slugOf(params)),
     component: EventPreview,
     wrapper: { tag: 'article' },
-    propsFromData: (result) => ({ event: (result as { data: { events: unknown } }).data.events }),
+    propsFromData: (result) => ({ event: (result as Awaited<ReturnType<typeof getEvent>>).data.events }),
   },
-};
+  sponsors: {
+    fetch: (_request, params) => getSponsors(slugOf(params)),
+    component: SponsorGrid,
+    wrapper: section,
+    propsFromData: (sponsors) => ({ sponsors }),
+  },
+  magazine: {
+    fetch: (_request, params) => getMagazine(slugOf(params)),
+    component: MagazineIssues,
+    wrapper: section,
+    propsFromData: (magazine) => magazine as Record<string, unknown>,
+  },
+} satisfies IslandRegistry;

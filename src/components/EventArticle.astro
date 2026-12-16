@@ -53,9 +53,9 @@ const endTime = data.end ? new Intl.DateTimeFormat('en-AU', {
   <aside class="event-facts stack" aria-label="Event details">
     <div><span class="label">Time</span><p>{data.start ? <><time datetime={data.start.toISOString()}>{time}</time>{endTime && <>–<time datetime={data.end!.toISOString()}>{endTime}</time></>}</> : 'Date and time to be confirmed'}</p></div>
     <div><span class="label">Place</span><p><strong>{data.venue}</strong><br />{data.address}</p></div>
-    {isOpen ? <a class="button" href={data.registrationUrl}>Register on the current site</a> : (
+    {isOpen && data.registrationUrl ? <a class="button" href={data.registrationUrl}>Register on the current site</a> : (
       <div class="event-closed">
-        <p>{data.status === 'cancelled' ? 'Cancelled' : 'Registration is closed'}</p>
+        <p>{data.status === 'cancelled' ? 'Cancelled' : isOpen ? 'Registration link to come' : 'Registration is closed'}</p>
         <a class="text-link" href={withBase('/events')}>See all events</a>
       </div>
     )}

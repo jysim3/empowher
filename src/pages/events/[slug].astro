@@ -28,14 +28,14 @@ const { Content } = await render(event);
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${data.title} · EmpowHER Sydney`} description={data.summary} />
+    <Head title={`${data.title} · EmpowHER Sydney`} description={data.summary} noindex={data.hidden} />
   </head>
   <body>
     <Header primaryJoin={false} />
     <main>
       <article>
         <EventArticle data={data} hasImage={Boolean(data.image)}>
-          {data.image && <Image slot="image" class="event-detail-image" src={data.image} alt={('imageAlt' in data && typeof data.imageAlt === 'string') ? data.imageAlt : ''} widths={[640, 960, 1280]} sizes="(max-width: 899px) 100vw, 65vw" />}
+          <Fragment slot="image">{data.image && <Image class="event-detail-image" src={data.image} alt={('imageAlt' in data && typeof data.imageAlt === 'string') ? data.imageAlt : ''} widths={[640, 960, 1280]} sizes="(max-width: 899px) 100vw, 65vw" />}</Fragment>
           <Content />
         </EventArticle>
       </article>

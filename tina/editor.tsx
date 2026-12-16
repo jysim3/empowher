@@ -1,0 +1,48 @@
+import React from 'react';
+import { wrapFieldsWithMeta, type TinaCMS } from 'tinacms';
+
+// The browser's own date and time picker, which keeps plain local time (no time zone).
+const LocalTime = wrapFieldsWithMeta(({ input }) => (
+  <input type="datetime-local" {...input} value={input.value || ''}
+    style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '6px' }} />
+));
+
+// Tina's "create" screen has no live preview. So it asks only for what names the item, saves it
+// hidden, and then opens it beside its preview, where the rest is filled in.
+const asked = ['title', 'start', 'name', 'issueNumber'];
+const previews: Record<string, string> = { events: 'events', sponsors: 'sponsors', issues: 'magazine' };
+
+const ready = new WeakSet<TinaCMS>();
+
+export function setUpEditor(cms: TinaCMS) {
+  if (ready.has(cms)) return cms; // React runs this twice in development
+  ready.add(cms);
+  cms.fields.add({ name: 'local-time', Component: LocalTime });
+  const shorten = (plugin: any) => {
+    const Original = plugin.Component;
+    plugin.Component = (props: any) =>
+      props.tinaForm?.crudType === 'create' && !asked.includes(props.field.name) ? null : <Original {...props} />;
+    return plugin;
+  };
+  for (const plugin of cms.fields.all()) shorten(plugin);
+  // The text editor field arrives later, once its code has loaded.
+  const add = cms.fields.add.bind(cms.fields);
+  cms.fields.add = (plugin: any) => add(shorten({ ...plugin }));
+
+  // Uploading a second "poster.jpg" would replace the first one, on whichever event uses it.
+  const persist = cms.media.persist.bind(cms.media);
+  cms.media.persist = (uploads) => persist(uploads.map(({ directory, file }) => ({
+    directory,
+    file: new File([file], file.name.replace(/(\.[^.]+)$/, `-${Date.now().toString(36)}$1`), { type: file.type }),
+  })));
+
+  cms.events.subscribe('alerts:add', ({ alert }: any) => {
+    const collection = window.location.hash.match(/^#\/collections\/new\/([^/]+)/)?.[1];
+    if (!collection || !previews[collection] || alert.message !== 'Document created!') return;
+    const form = cms.state.forms.find(({ tinaForm }: any) => tinaForm.id === cms.state.activeFormId);
+    const filename = form?.tinaForm.values?.filename;
+    // Tina goes back to the list 10 ms after this message; open the preview after that.
+    if (filename) setTimeout(() => { window.location.hash = `#/~/preview/${previews[collection]}/${filename}/`; }, 100);
+  });
+  return cms;
+}

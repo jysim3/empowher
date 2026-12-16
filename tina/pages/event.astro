@@ -9,7 +9,8 @@ import Header from '../../src/components/Header.astro';
 import '../../src/styles/tokens.css';
 import '../../src/styles/global.css';
 import EventPreview from '../EventPreview.astro';
-import { getEvent, islands } from '../islands';
+import { getEvent } from '../data';
+import { islands } from '../islands';
 
 export const prerender = false;
 const slug = Astro.params.slug ?? '';

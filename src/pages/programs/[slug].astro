@@ -1,4 +1,5 @@
 ---
+import { visible } from '../../lib/visible';
 import { getCollection, render } from 'astro:content';
 import OrgPage from '../../components/OrgPage.astro';
 import PhotoGallery from '../../components/PhotoGallery.astro';
@@ -10,7 +11,7 @@ const { program } = Astro.props;
 const { Content } = await render(program);
 const galleries = await getCollection('galleries');
 const gallery = program.data.gallery ? galleries.find((item) => item.id === program.data.gallery) : undefined;
-const events = await getCollection('events');
+const events = await getCollection('events', visible);
 const related = program.data.relatedEvents?.map((slug: string) => events.find((event) => event.id === slug)).filter(Boolean) ?? [];
 ---
 <OrgPage title={program.data.title} label={program.data.label} lede={program.data.lede}>

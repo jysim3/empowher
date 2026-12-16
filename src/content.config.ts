@@ -13,6 +13,13 @@ const withoutBlanks = (entry: unknown) =>
   entry && typeof entry === "object"
     ? Object.fromEntries(Object.entries(entry).filter(([, value]) => value !== ""))
     : entry;
+/** An item hidden in the editor may be unfinished; a visible one needs all of these. */
+const finishedUnlessHidden = (...fields: string[]) =>
+  (entry: Record<string, unknown>, context: z.RefinementCtx) => {
+    for (const field of entry.hidden ? [] : fields) {
+      if (!entry[field]) context.addIssue({ code: "custom", path: [field], message: "Required unless hidden" });
+    }
+  };
 const issueMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const resourceDate = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().slice(0, 10) : value,
@@ -27,11 +34,12 @@ const events = defineCollection({
         title: z.string().min(1),
         start: localDateTime.optional(),
         end: localDateTime.optional(),
-        venue: z.string().min(1),
-        locality: z.string().min(1),
-        address: z.string().min(1),
-        summary: z.string().min(1),
-        registrationUrl: webUrl,
+        venue: z.string().min(1).optional(),
+        locality: z.string().min(1).optional(),
+        address: z.string().min(1).optional(),
+        summary: z.string().min(1).optional(),
+        hidden: z.boolean().optional(),
+        registrationUrl: webUrl.optional(),
         image: image().optional(),
         sourceImage: webUrl.optional(),
         imageAlt: z.string().min(1).optional(),
@@ -40,10 +48,12 @@ const events = defineCollection({
           .optional(),
       })
       .strict()
+      .superRefine(finishedUnlessHidden("venue", "locality", "address", "summary", "registrationUrl"))
       .transform((event) => {
-        const timeZone = eventTimeZone(event.locality);
+        const { venue = "", locality = "", address = "", summary = "", registrationUrl = "" } = event;
+        const timeZone = eventTimeZone(locality);
         return {
-          ...event,
+          ...event, venue, locality, address, summary, registrationUrl,
           start: event.start ? localTimeToDate(event.start, timeZone) : undefined,
           end: event.end ? localTimeToDate(event.end, timeZone) : undefined,
         };
@@ -103,10 +113,12 @@ const issues = defineCollection({
         title: z.string().min(1),
         issueNumber: z.number().int().positive(),
         date: issueMonth.optional(),
-        cover: image(),
-        issuuUrl: webUrl,
+        cover: image().optional(),
+        hidden: z.boolean().optional(),
+        issuuUrl: webUrl.optional(),
       })
-      .strict()),
+      .strict()
+      .superRefine(finishedUnlessHidden("cover", "issuuUrl"))),
 });
 
 const resources = defineCollection({
@@ -196,6 +208,7 @@ const sponsors = defineCollection({
       .object({
         name: z.string().min(1),
         tier: z.string().min(1).optional(),
+        hidden: z.boolean().optional(),
         order: z.number().int().positive(),
         logo: image().optional(),
         sourceImage: webUrl.optional(),

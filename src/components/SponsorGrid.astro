@@ -1,0 +1,11 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** A logo is an imported image on the site, or a plain address in the editor's preview. */
+  sponsors: { name: string; logo?: ImageMetadata | string }[];
+}
+const { sponsors } = Astro.props;
+---
+<h2>EmpowHER sponsors and partners</h2><ul class="sponsor-grid">{sponsors.map(({ name, logo }) => <li>{typeof logo === 'string' ? <img src={logo} alt={name} /> : logo && <Image src={logo} alt={name} />}<span>{name}</span></li>)}</ul>
