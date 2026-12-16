@@ -38,7 +38,7 @@ Run the coverage required below, then `PATH=$HOME/.nvm/versions/node/v22.23.5/bi
 The parent explores, resolves ambiguity, dispatches, reviews and verifies. Codex CLI workers implement most bounded changes; the parent keeps interactive design, tracker/git/network work and final verification.
 
 - Compose cold-start prompts with `worker-prompts`.
-- The parent/design conversations use Claude Fable 5.2. Fact-finding uses Claude Sonnet 5.5; implementation, review, evaluation and persona rounds use Codex GPT-5.4 via Codex CLI. (decided without you)
+- The parent/design conversations use Claude Fable 5.2. Fact-finding uses Claude Sonnet 5.5; implementation, review, evaluation and persona rounds use Codex `gpt-6.2-sol` via Codex CLI (owner, 2026-12-16; Astra is more than normal development needs).
 - Never accept a worker’s reported pass without rerunning checks and reviewing its diff.
 
 ## Commits close GitHub Issues
