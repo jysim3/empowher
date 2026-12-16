@@ -12,11 +12,25 @@ const LocalTime = wrapFieldsWithMeta(({ input }) => (
 const asked = ['title', 'start', 'name', 'issueNumber'];
 const previews: Record<string, string> = { events: 'events', sponsors: 'sponsors', issues: 'magazine' };
 
+// Tina's empty panel talks to developers; say what to do instead.
+const emptyPanel = `
+  div:has(> p > a[href$="/visual-editing-setup"]) > p { display: none; }
+  div:has(> p > a[href$="/visual-editing-setup"])::before {
+    content: "This page cannot be edited here yet.\\A\\A Open the menu ☰ at the top and choose Events, Sponsors or Magazine.";
+    white-space: pre-line; font-size: 16px; line-height: 1.5; max-width: 18rem;
+  }`;
 const ready = new WeakSet<TinaCMS>();
 
 export function setUpEditor(cms: TinaCMS) {
   if (ready.has(cms)) return cms; // React runs this twice in development
   ready.add(cms);
+
+  // Tina opens on the home page, which has nothing to edit. Open on the events list instead.
+  if (/^(#\/?(~\/?)?)?$/.test(window.location.hash)) window.location.hash = '#/collections/events/~';
+  const style = document.createElement('style');
+  style.textContent = emptyPanel;
+  document.head.append(style);
+
   cms.fields.add({ name: 'local-time', Component: LocalTime });
   const shorten = (plugin: any) => {
     const Original = plugin.Component;
