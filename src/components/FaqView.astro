@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { directoryBodies, type Edit } from '../lib/pages';
+
+interface Props { data: CollectionEntry<'pages'>['data']; edited?: Edit<'faq'>; }
+const { data, edited } = Astro.props;
+const rendered = await directoryBodies('faq', edited);
+const categories = [...new Set(rendered.map(({ data }) => data.category))];
+---
+<OrgIntro {...data} />
+{categories.map((category) => (
+  <section class="section faq-section">
+    <h2>{category}</h2>
+    <div class="details-list">
+      {rendered.filter(({ data }) => data.category === category).map(({ data, Content, props }) => (
+        <details>
+          <summary><span>{data.question}</span></summary>
+          <div class="org-prose"><Content {...props} /></div>
+        </details>
+      ))}
+    </div>
+  </section>
+))}

@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { directory, type Edit } from '../lib/pages';
+import Photo from './Photo.astro';
+
+interface Props { data: CollectionEntry<'pages'>['data']; edited?: Edit<'committee'>; }
+const { data, edited } = Astro.props;
+const people = await directory('committee', edited);
+---
+<OrgIntro {...data} />
+<section class="section committee-intro">{data.image && <Photo src={data.image} alt="Committee" />}<div class="org-prose"><slot /></div></section>
+<section class="section"><div class="people-list">{people.map(({data}) => <article><h2>{data.name}</h2><p class="label">{data.role}</p></article>)}</div></section>

@@ -1,11 +1,9 @@
 import type { IslandRegistry } from '@tinacms/astro/experimental';
-import MagazineIssues from '../src/components/MagazineIssues.astro';
-import SponsorGrid from '../src/components/SponsorGrid.astro';
-import { getEvent, getMagazine, getSponsors } from './data';
+import Preview from './Preview.astro';
+import { getEvent, getPreview } from './data';
 import EventPreview from './EventPreview.astro';
 
 const slugOf = (params: URLSearchParams) => params.get('slug') ?? '';
-const section = { tag: 'section', className: 'section' };
 
 export const islands = {
   event: {
@@ -14,16 +12,10 @@ export const islands = {
     wrapper: { tag: 'article' },
     propsFromData: (result) => ({ event: (result as Awaited<ReturnType<typeof getEvent>>).data.events }),
   },
-  sponsors: {
-    fetch: (_request, params) => getSponsors(slugOf(params)),
-    component: SponsorGrid,
-    wrapper: section,
-    propsFromData: (sponsors) => ({ sponsors }),
-  },
-  magazine: {
-    fetch: (_request, params) => getMagazine(slugOf(params)),
-    component: MagazineIssues,
-    wrapper: section,
-    propsFromData: (magazine) => magazine as Record<string, unknown>,
+  page: {
+    fetch: (_request, params) => getPreview(params.get('collection') ?? '', slugOf(params)),
+    component: Preview,
+    wrapper: { tag: 'main' },
+    propsFromData: (preview) => ({ preview }),
   },
 } satisfies IslandRegistry;

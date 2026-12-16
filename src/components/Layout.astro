@@ -1,0 +1,15 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource/oswald/500.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Head from './Head.astro';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props { title: string; description: string; primaryJoin?: boolean; }
+const { title, description, primaryJoin } = Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><Head title={title} description={description} /></head><body><Header primaryJoin={primaryJoin} /><main><slot /></main><Footer /></body></html>

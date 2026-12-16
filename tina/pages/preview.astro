@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource/oswald/500.css';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Footer from '../../src/components/Footer.astro';
+import Head from '../../src/components/Head.astro';
+import Header from '../../src/components/Header.astro';
+import '../../src/styles/tokens.css';
+import '../../src/styles/global.css';
+import { primaryJoinFor } from '../../src/lib/pages';
+import Preview from '../Preview.astro';
+import { getPreview } from '../data';
+import { islands } from '../islands';
+
+export const prerender = false;
+const { collection = '', slug = '' } = Astro.params;
+const preview = await getPreview(collection, slug);
+if (!preview) return new Response('Not found', { status: 404 });
+const primaryJoin = !['members', 'posts', 'plans', 'magazine'].includes(collection)
+  && (collection !== 'pages' || primaryJoinFor(slug));
+---
+<!doctype html>
+<html lang="en">
+  <head><Head title="Preview · EmpowHER Sydney" description="Page preview" /></head>
+  <body>
+    <Header primaryJoin={primaryJoin} />
+    <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ collection, slug }} primary>
+      <Preview preview={preview} />
+    </TinaIsland>
+    <Footer />
+  </body>
+</html>

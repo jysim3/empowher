@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { directoryBodies, type Edit } from '../lib/pages';
+import PortraitDirectory from './PortraitDirectory.astro';
+
+interface Props { data: CollectionEntry<'pages'>['data']; edited?: Edit<'speakers'>; }
+const { data, edited } = Astro.props;
+const people = await directoryBodies('speakers', edited);
+---
+<OrgIntro {...data} />
+<section class="section"><PortraitDirectory people={people} /></section>

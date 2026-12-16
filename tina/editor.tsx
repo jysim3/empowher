@@ -16,17 +16,35 @@ const previews: Record<string, string> = { events: 'events', sponsors: 'sponsors
 const emptyPanel = `
   div:has(> p > a[href$="/visual-editing-setup"]) > p { display: none; }
   div:has(> p > a[href$="/visual-editing-setup"])::before {
-    content: "This page cannot be edited here yet.\\A\\A Open the menu ☰ at the top and choose Events, Sponsors or Magazine.";
+    content: "This page cannot be edited here yet. Open the menu ☰ at the top and choose what to change.";
     white-space: pre-line; font-size: 16px; line-height: 1.5; max-width: 18rem;
   }`;
+function showPageField(id: string, field: string) {
+  const page = id.match(/(?:^|\/)pages\/([^/]+)\.md$/)?.[1];
+  if (!page) return true;
+  switch (field) {
+    case 'title': return page !== 'volunteer-intro';
+    case 'lede': return !['blog', 'faq', 'women', 'volunteer-intro'].includes(page);
+    case 'image': return page === 'committee';
+    case 'paragraphs': return page === 'women';
+    case 'boldLine': return page === 'magazine';
+    case 'emergencyHeading':
+    case 'emergencyText':
+    case 'emergencyLink':
+    case 'serviceNote': return page === 'hotline';
+    case 'cards': return page === 'get-involved';
+    case 'body': return ['about', 'committee', 'contact', 'get-involved', 'sponsors-intro', 'volunteer-intro', 'womens-health'].includes(page);
+    default: return true;
+  }
+}
+
 const ready = new WeakSet<TinaCMS>();
 
 export function setUpEditor(cms: TinaCMS) {
   if (ready.has(cms)) return cms; // React runs this twice in development
   ready.add(cms);
 
-  // Tina opens on the home page, which has nothing to edit. Open on the events list instead.
-  if (/^(#\/?(~\/?)?)?$/.test(window.location.hash)) window.location.hash = '#/collections/events/~';
+  if (/^(#\/?)?$/.test(window.location.hash)) window.location.hash = '#/~/';
   const style = document.createElement('style');
   style.textContent = emptyPanel;
   document.head.append(style);
@@ -35,7 +53,8 @@ export function setUpEditor(cms: TinaCMS) {
   const shorten = (plugin: any) => {
     const Original = plugin.Component;
     plugin.Component = (props: any) =>
-      props.tinaForm?.crudType === 'create' && !asked.includes(props.field.name) ? null : <Original {...props} />;
+      (props.tinaForm?.crudType === 'create' && !asked.includes(props.field.name)) ||
+      !showPageField(props.tinaForm?.id ?? '', props.field.name) ? null : <Original {...props} />;
     return plugin;
   };
   for (const plugin of cms.fields.all()) shorten(plugin);

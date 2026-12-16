@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { directory, type Edit } from '../lib/pages';
+
+interface Props { data: CollectionEntry<'pages'>['data']; edited?: Edit<'plans'>; }
+const { data, edited } = Astro.props;
+const plans = await directory('plans', edited);
+const wixPlansUrl = 'https://www.empowhersydney.com/pricing-plans/list';
+---
+<section class="section page-intro stack" aria-labelledby="membership-title">
+  <span class="eyebrow label">{data.label}</span>
+  <h1 id="membership-title">{data.title}</h1>
+  {data.lede && <p class="lede">{data.lede}</p>}
+</section>
+
+<section class="section" aria-label="Yearly membership plans">
+  <ol class="membership-plans">
+    {plans.map(({ data }) => (
+      <li class="membership-plan">
+        <h2 class="label">{data.name}</h2>
+        <p class="membership-price">${data.yearlyPrice} <small>a year</small></p>
+        <p>{data.description}</p>
+        <ul class="membership-benefits">
+          {data.benefits.map((benefit) => <li>{benefit}</li>)}
+        </ul>
+        <a class="text-link" href={data.checkoutUrl}>Choose {data.name}</a>
+      </li>
+    ))}
+  </ol>
+  <div class="membership-action">
+    <a class="button" href={wixPlansUrl}>Join on the current site</a>
+  </div>
+</section>

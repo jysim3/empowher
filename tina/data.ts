@@ -44,3 +44,17 @@ export async function getMagazine(slug: string) {
     }));
   return { issues, comingSoon: notice.notice?.comingSoon ?? undefined };
 }
+
+const collections = ['home', 'pages', 'programs', 'members', 'posts', 'faq', 'plans', 'committee', 'speakers', 'hotlines'] as const;
+type Collection = typeof collections[number];
+
+export async function getPreview(collection: string, slug: string) {
+  if (collection === 'magazine') return { slug: 'magazine', ...await getMagazine(slug) };
+  if (collection === 'sponsors') return { slug: 'sponsors-intro', sponsors: await getSponsors(slug) };
+  if (!collections.includes(collection as Collection) || !slug) return;
+  const extension = collection === 'home' || collection === 'plans' ? 'json' : 'md';
+  const query = client.queries[collection as Collection]({ relativePath: `${slug}.${extension}` });
+  const { data } = await requestWithMetadata<Record<string, unknown>>(query, primary);
+  const item = data[collection];
+  if (item) return { collection, slug, item };
+}

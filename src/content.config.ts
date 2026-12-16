@@ -8,11 +8,14 @@ const localDateTime = z.iso
   .datetime({ local: true, precision: -1 })
   .refine((value) => !value.endsWith("Z"), "Use local time without Z");
 const webUrl = z.url();
-/** Pages CMS saves an emptied field as "", so treat blanks as not filled in. */
-const withoutBlanks = (entry: unknown) =>
-  entry && typeof entry === "object"
-    ? Object.fromEntries(Object.entries(entry).filter(([, value]) => value !== ""))
-    : entry;
+/** Both editors can save a cleared field as an empty string, including inside a list. */
+function withoutBlanks(value: unknown): unknown {
+  if (Array.isArray(value)) return value.filter(item => item !== "").map(withoutBlanks);
+  if (!value || typeof value !== "object" || value instanceof Date) return value;
+  return Object.fromEntries(Object.entries(value)
+    .filter(([, item]) => item !== "")
+    .map(([key, item]) => [key, withoutBlanks(item)]));
+}
 /** An item hidden in the editor may be unfinished; a visible one needs all of these. */
 const finishedUnlessHidden = (...fields: string[]) =>
   (entry: Record<string, unknown>, context: z.RefinementCtx) => {
@@ -60,10 +63,26 @@ const events = defineCollection({
       })),
 });
 
+const text = z.string().min(1);
+const home = defineCollection({
+  loader: glob({ pattern: "home.json", base: "./src/content/home" }),
+  schema: ({ image }) => z.preprocess(withoutBlanks, z.strictObject({
+    hero: z.strictObject({ eyebrow: text, headline: text, headlineEmphasis: text, lede: text }),
+    highlights: z.array(z.strictObject({ title: text, text, href: text })).length(3),
+    cover: z.strictObject({ photo: image(), alt: text, tag: text, pill: text, line: text, credit: text }),
+    events: z.strictObject({ photo: image(), alt: text, caption: text }),
+    womenLine: text,
+    magazineText: text,
+    membershipHeading: text,
+    membershipLine: text,
+    quote: z.strictObject({ text, attribution: text }),
+  })),
+});
+
 const members = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/members" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         name: z.string().min(1),
         role: z.string().min(1),
@@ -86,12 +105,12 @@ const members = defineCollection({
         featuredOnHome: z.boolean(),
         order: z.number().int().positive(),
       })
-      .strict(),
+      .strict()),
 });
 
 const plans = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/plans" }),
-  schema: z
+  schema: z.preprocess(withoutBlanks, z
     .object({
       name: z.string().min(1),
       yearlyPrice: z.number().nonnegative(),
@@ -102,7 +121,7 @@ const plans = defineCollection({
       checkoutUrl: webUrl,
       order: z.number().int().positive(),
     })
-    .strict(),
+    .strict()),
 });
 
 const issues = defineCollection({
@@ -159,21 +178,29 @@ const resources = defineCollection({
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         title: z.string().min(1),
-        lede: z.string().min(1),
-        sourceUrl: webUrl,
+        label: text,
+        lede: text.optional(),
+        paragraphs: z.array(text).optional(),
+        boldLine: text.optional(),
+        emergencyHeading: text.optional(),
+        emergencyText: text.optional(),
+        emergencyLink: text.optional(),
+        serviceNote: text.optional(),
+        cards: z.array(z.strictObject({ title: text, text, linkLabel: text, href: text })).optional(),
+        sourceUrl: webUrl.optional(),
         sourceImage: webUrl.optional(),
         image: image().optional(),
       })
-      .strict(),
+      .strict()),
 });
 
 const committee = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/committee" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         name: z.string().min(1),
         role: z.string().min(1),
@@ -182,13 +209,13 @@ const committee = defineCollection({
         sourceImage: webUrl.optional(),
         photoAlt: z.string().min(1).optional(),
       })
-      .strict(),
+      .strict()),
 });
 
 const speakers = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/speakers" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         name: z.string().min(1),
         title: z.string().min(1),
@@ -198,7 +225,7 @@ const speakers = defineCollection({
         sourceImage: webUrl.optional(),
         photoAlt: z.string().min(1).optional(),
       })
-      .strict(),
+      .strict()),
 });
 
 const sponsors = defineCollection({
@@ -219,18 +246,18 @@ const sponsors = defineCollection({
 
 const faq = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/faq" }),
-  schema: z
+  schema: z.preprocess(withoutBlanks, z
     .object({
       question: z.string().min(1),
       category: z.string().min(1),
       order: z.number().int().positive(),
     })
-    .strict(),
+    .strict()),
 });
 
 const hotlines = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/hotlines" }),
-  schema: z
+  schema: z.preprocess(withoutBlanks, z
     .object({
       name: z.string().min(1),
       description: z.string().min(1).optional(),
@@ -239,31 +266,31 @@ const hotlines = defineCollection({
       link: webUrl.optional(),
       order: z.number().int().positive(),
     })
-    .strict(),
+    .strict()),
 });
 
 const posts = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
-    z.object({
+    z.preprocess(withoutBlanks, z.object({
       title: z.string().min(1),
       published: isoDateTime,
       updated: isoDateTime.optional(),
       excerpt: z.string().min(1),
-      categories: z.array(z.string().min(1)),
-      tags: z.array(z.string().min(1)),
+      categories: z.array(z.string().min(1)).default([]),
+      tags: z.array(z.string().min(1)).default([]),
       author: z.string().min(1).optional(),
       coverImage: image().optional(),
       sourceImage: webUrl.optional(),
       imageAlt: z.string().min(1).optional(),
       sourceUrl: webUrl,
-    }).strict(),
+    }).strict()),
 });
 
 const programs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/programs" }),
   schema: ({ image }) =>
-    z.object({
+    z.preprocess(withoutBlanks, z.object({
       title: z.string().min(1),
       label: z.string().min(1),
       lede: z.string().min(1),
@@ -278,7 +305,7 @@ const programs = defineCollection({
         items: z.array(z.object({ name: z.string().min(1), description: z.string().min(1), url: z.string().min(1).optional() }).strict()).min(1),
       }).strict()).optional(),
       schedule: z.array(z.object({ time: z.string().min(1), description: z.string().min(1) }).strict()).optional(),
-    }).strict(),
+    }).strict()),
 });
 
 const galleries = defineCollection({
@@ -298,6 +325,7 @@ const galleries = defineCollection({
 });
 
 export const collections = {
+  home,
   events,
   members,
   plans,

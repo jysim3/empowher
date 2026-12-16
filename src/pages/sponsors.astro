@@ -1,5 +1,4 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content'; import OrgPage from '../components/OrgPage.astro'; import SponsorGrid from '../components/SponsorGrid.astro'; import { visible } from '../lib/visible';
-const page=await getEntry('pages','sponsors-intro'); if(!page) throw new Error('Missing sponsors content'); const {Content}=await render(page); const sponsors=(await getCollection('sponsors',visible)).sort((a,b)=>a.data.order-b.data.order);
+import PublicPage from '../components/PublicPage.astro';
 ---
-<OrgPage title={page.data.title} label="Partner with us" lede={page.data.lede}><section class="section org-prose"><Content /></section><section class="section"><SponsorGrid sponsors={sponsors.map(({data})=>data)} /></section></OrgPage>
+<PublicPage slug="sponsors-intro" />

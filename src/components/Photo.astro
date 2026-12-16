@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src?: ImageMetadata | string;
+  alt: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  widths?: number[];
+  sizes?: string;
+}
+const { src, ...attrs } = Astro.props;
+---
+{typeof src === 'string' ? <img class={attrs.class} src={src} alt={attrs.alt} /> : src && <Image src={src} {...attrs} />}

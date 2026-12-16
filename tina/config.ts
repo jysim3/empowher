@@ -1,32 +1,14 @@
 import { defineConfig } from 'tinacms';
+import { needed, link, photo, keep, order, positive } from './fields';
+import { home, pages, directories } from './collections';
 import { setUpEditor } from './editor';
 
 const slugify = (text = '') =>
   text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-/** Hidden items may be unfinished. The website's own check (src/content.config.ts) has the same rule. */
-const needed = (value: unknown, all?: { hidden?: boolean }) =>
-  !value && !all?.hidden ? 'Fill this in, or hide it from the website' : undefined;
-const link = (value?: string, all?: { hidden?: boolean }) =>
-  value && !/^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([/?#]\S*)?$/.test(value)
-    ? 'Paste the full link, starting with https://' : needed(value, all);
-
-/** Photos are stored as "../../assets/<folder>/x.jpg"; the picker works with "/assets/<folder>/x.jpg". */
-const photo = (name: string, label: string, folder: string, validate?: typeof needed) => ({
-  name, label, type: 'image' as const,
-  accept: ['jpg', 'jpeg', 'png', 'webp'],
-  uploadDir: () => folder,
-  ui: {
-    validate,
-    parse: (value: unknown) => (typeof value === 'string' && value ? value.replace(/^.*?assets\//, '../../assets/') : ''),
-    format: (value: unknown) => (typeof value === 'string' && value ? value.replace(/^.*?assets\//, '/assets/') : ''),
-  },
-});
 const hidden = {
   name: 'hidden', label: 'Hide from the website', type: 'boolean',
   description: 'Turn this off when it is ready for everyone to see.',
 };
-const keep = (name: string) => ({ name, type: 'string', ui: { component: () => null } });
-
 export default defineConfig({
   branch: 'local', clientId: '', token: '', // runs on this computer: no TinaCloud account yet
   build: { publicFolder: 'public', outputFolder: 'admin' },
@@ -35,6 +17,7 @@ export default defineConfig({
   schema: {
     // Tina's field types reject shared field builders, so the list is checked by Tina's own build instead.
     collections: [
+      home, pages,
       {
         name: 'events', label: 'Events', path: 'src/content/events', format: 'md',
         defaultItem: () => ({ status: 'scheduled', hidden: true }),
@@ -76,8 +59,7 @@ export default defineConfig({
           { name: 'name', label: 'Sponsor name', type: 'string', isTitle: true, required: true },
           hidden,
           photo('logo', 'Logo', 'org/sponsors'),
-          { name: 'order', label: 'Position on the page', type: 'number', required: true, description: '1 is shown first.',
-            ui: { validate: (v) => (v !== undefined && !(Number.isInteger(Number(v)) && Number(v) > 0) ? 'Use a whole number, 1 or more' : undefined) } },
+          order,
           keep('tier'), keep('link'), keep('sourceImage'),
         ],
       },
@@ -92,8 +74,7 @@ export default defineConfig({
         fields: [
           { name: 'title', label: 'Cover description', type: 'string', isTitle: true, required: true, description: 'For example: EmpowHER Magazine issue 4 cover' },
           hidden,
-          { name: 'issueNumber', label: 'Issue number', type: 'number', required: true,
-            ui: { validate: (v) => (v !== undefined && !(Number.isInteger(Number(v)) && Number(v) > 0) ? 'Use a whole number, 1 or more' : undefined) } },
+          positive('issueNumber', 'Issue number'),
           { name: 'date', label: 'Month published', type: 'string', description: 'Year and month, for example 2026-11',
             ui: { validate: (v) => (v && !/^\d{4}-(0[1-9]|1[0-2])$/.test(v) ? 'Write the year and month like 2026-11' : undefined) } },
           photo('cover', 'Cover picture', 'magazine', needed),
@@ -105,6 +86,7 @@ export default defineConfig({
         ui: { router: () => '/preview/magazine/', allowedActions: { create: false, delete: false, createFolder: false, createNestedFolder: false } },
         fields: [{ name: 'comingSoon', label: 'Coming soon line', type: 'string', description: 'Leave empty to hide it.' }],
       },
+      ...directories,
     ] as never,
   },
 });

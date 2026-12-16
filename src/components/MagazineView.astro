@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import MagazineIssues from './MagazineIssues.astro';
+import { visible } from '../lib/visible';
+import magazine from '../data/magazine.json';
+import type { ComponentProps } from 'astro/types';
+import { withBase } from '../lib/url';
+
+interface Props { data: CollectionEntry<'pages'>['data']; issues?: ComponentProps<typeof MagazineIssues>['issues']; comingSoon?: string; }
+const { data } = Astro.props;
+const issues = Astro.props.issues ?? (await getCollection('issues', visible))
+  .sort((a, b) => b.data.issueNumber - a.data.issueNumber).map(({ data }) => data);
+const comingSoon = Astro.props.issues ? Astro.props.comingSoon : magazine.comingSoon;
+---
+<section class="section page-intro stack" aria-labelledby="magazine-page-title">
+  <span class="eyebrow label">{data.label}</span>
+  <h1 id="magazine-page-title">{data.title}</h1>
+  {data.lede && <p class="lede">{data.lede}</p>}
+  {data.boldLine && <p><strong>{data.boldLine}</strong></p>}
+  <p><a class="text-link" href={withBase('/resources')}>Browse all resources</a></p>
+</section>
+
+<section class="section" aria-labelledby="issues-title">
+  <MagazineIssues issues={issues} comingSoon={comingSoon} />
+</section>

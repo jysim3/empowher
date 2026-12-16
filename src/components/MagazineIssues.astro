@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 
 interface Props {
   /** A cover is an imported image on the site, or a plain address in the editor's preview. */
@@ -19,7 +19,7 @@ const formatMonth = (month: string) => {
   {issues.map((data) => (
     <li>
       <figure class="issue-cover">
-        {typeof data.cover === 'string' ? <img src={data.cover} alt={data.title} /> : data.cover && <Image src={data.cover} alt={data.title} widths={[280, 440, 660]} sizes="(max-width: 899px) 100vw, 33vw" />}
+        <Photo src={data.cover} alt={data.title} widths={[280, 440, 660]} sizes="(max-width: 899px) 100vw, 33vw" />
         <figcaption>
           <h3>Issue {data.issueNumber}</h3>
           {data.date && <time datetime={data.date}>{formatMonth(data.date)}</time>}
