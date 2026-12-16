@@ -1,5 +1,6 @@
 import React from 'react';
 import { wrapFieldsWithMeta, type TinaCMS } from 'tinacms';
+import { PageLists, pageListStyles, previewPath } from './PageLists';
 
 // The browser's own date and time picker, which keeps plain local time (no time zone).
 const LocalTime = wrapFieldsWithMeta(({ input }) => (
@@ -47,10 +48,11 @@ export function setUpEditor(cms: TinaCMS) {
 
   if (/^(#\/?)?$/.test(window.location.hash)) window.location.hash = '#/~/';
   const style = document.createElement('style');
-  style.textContent = emptyPanel;
+  style.textContent = emptyPanel + pageListStyles;
   document.head.append(style);
 
   cms.fields.add({ name: 'local-time', Component: LocalTime });
+  cms.fields.add({ name: 'page-lists', Component: PageLists });
   const shorten = (plugin: any) => {
     const Original = plugin.Component;
     plugin.Component = (props: any) =>
@@ -76,7 +78,7 @@ export function setUpEditor(cms: TinaCMS) {
     const form = cms.state.forms.find(({ tinaForm }: any) => tinaForm.id === cms.state.activeFormId);
     const filename = form?.tinaForm.values?.filename;
     // Tina goes back to the list 10 ms after this message; open the preview after that.
-    if (filename) setTimeout(() => { window.location.hash = `#/~/preview/${collection === 'issues' ? 'magazine' : collection}/${filename}/`; }, 100);
+    if (filename) setTimeout(() => { window.location.hash = previewPath(collection, filename); }, 100);
   });
   return cms;
 }

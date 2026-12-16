@@ -95,6 +95,8 @@ const growing = (name: string, label: string, [first, ...fields]: any[], default
 };
 
 const homePhoto = [photo('photo', 'Photo', '', required), text('alt', 'Photo description')];
+// Only shows links to the page's items; it never holds a value, so nothing is saved.
+const pageLists = { name: 'lists', label: 'Lists', type: 'string', ui: { component: 'page-lists' } };
 export const home = collection('home', 'Home', [
   group('hero', 'Welcome', [
     text('eyebrow', 'Small heading'), text('headline', 'Headline'),
@@ -111,9 +113,11 @@ export const home = collection('home', 'Home', [
   paragraph('magazineText', 'Magazine introduction'),
   text('membershipHeading', 'Membership heading'), text('membershipLine', 'Small membership heading'),
   group('quote', 'Quote', [paragraph('text', 'Quote'), text('attribution', 'Quoted person')]),
+  pageLists,
 ], 'json');
 
 export const pages = collection('pages', 'Pages', [
+  pageLists,
   title('title', 'Page heading'), text('label', 'Small heading'), paragraph('lede', 'Introduction', false),
   photo('image', 'Group photo', 'org/pages'),
   { ...text('paragraphs', 'Introduction paragraphs', false), list: true },
