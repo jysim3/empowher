@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { visible } from '../../lib/visible';
 import Layout from '../../components/Layout.astro';
 import MemberView from '../../components/MemberView.astro';
 
 export async function getStaticPaths() {
-  const members = await getCollection('members');
+  const members = await getCollection('members', visible);
   return members.map((member) => ({ params: { slug: member.id.replace(/\.md$/, '') }, props: { member } }));
 }
 

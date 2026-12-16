@@ -9,4 +9,4 @@ const { data, edited } = Astro.props;
 const people = await directoryBodies('speakers', edited);
 ---
 <OrgIntro {...data} />
-<section class="section"><PortraitDirectory people={people} /></section>
+<section class="section"><PortraitDirectory people={people} editedId={edited?.id} /></section>

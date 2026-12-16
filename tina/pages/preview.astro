@@ -30,5 +30,6 @@ const primaryJoin = !['members', 'posts', 'plans', 'magazine'].includes(collecti
       <Preview preview={preview} />
     </TinaIsland>
     <Footer />
+    <script is:inline>document.querySelector('[data-edited]')?.scrollIntoView({ block: 'center' });</script>
   </body>
 </html>

@@ -15,8 +15,8 @@ const wixPlansUrl = 'https://www.empowhersydney.com/pricing-plans/list';
 
 <section class="section" aria-label="Yearly membership plans">
   <ol class="membership-plans">
-    {plans.map(({ data }) => (
-      <li class="membership-plan">
+    {plans.map(({ id, data }) => (
+      <li class="membership-plan" data-edited={id === edited?.id || undefined}>
         <h2 class="label">{data.name}</h2>
         <p class="membership-price">${data.yearlyPrice} <small>a year</small></p>
         <p>{data.description}</p>

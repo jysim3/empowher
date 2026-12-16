@@ -1,14 +1,8 @@
 import { defineConfig } from 'tinacms';
-import { needed, link, photo, keep, order, positive } from './fields';
+import { needed, link, photo, keep, order, positive, slugify, hidden } from './fields';
 import { home, pages, directories } from './collections';
 import { setUpEditor } from './editor';
 
-const slugify = (text = '') =>
-  text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const hidden = {
-  name: 'hidden', label: 'Hide from the website', type: 'boolean',
-  description: 'Turn this off when it is ready for everyone to see.',
-};
 export default defineConfig({
   branch: 'local', clientId: '', token: '', // runs on this computer: no TinaCloud account yet
   build: { publicFolder: 'public', outputFolder: 'admin' },

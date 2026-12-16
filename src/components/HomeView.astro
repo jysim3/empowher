@@ -22,10 +22,10 @@ const events = (upcomingEvents.length > 0
   ? upcomingEvents
   : allEvents.filter(({ data }) => data.start).sort((a, b) => b.data.start!.valueOf() - a.data.start!.valueOf())
 ).slice(0, 3);
-const members = (await getCollection('members'))
+const members = (await getCollection('members', visible))
   .filter(({ data }) => data.featuredOnHome)
   .sort((a, b) => a.data.order - b.data.order);
-const plans = (await getCollection('plans')).sort((a, b) => a.data.order - b.data.order);
+const plans = (await getCollection('plans', visible)).sort((a, b) => a.data.order - b.data.order);
 const issues = (await getCollection('issues', visible)).sort((a, b) => a.data.issueNumber - b.data.issueNumber);
 ---
 <section class="section hero" aria-labelledby="home-title">

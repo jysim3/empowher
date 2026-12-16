@@ -2,11 +2,12 @@
 import { plainText } from '../lib/pages';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
+import { visible } from '../lib/visible';
 import MemberGrid from './MemberGrid.astro';
 
 interface Props { data: CollectionEntry<'pages'>['data']; }
 const { data } = Astro.props;
-const members = (await getCollection('members')).sort((a, b) => a.data.order - b.data.order);
+const members = (await getCollection('members', visible)).sort((a, b) => a.data.order - b.data.order);
 ---
 <header class="section page-intro stack">
   <span class="eyebrow label">{data.label}</span>

@@ -13,8 +13,8 @@ const categories = [...new Set(rendered.map(({ data }) => data.category))];
   <section class="section faq-section">
     <h2>{category}</h2>
     <div class="details-list">
-      {rendered.filter(({ data }) => data.category === category).map(({ data, Content, props }) => (
-        <details>
+      {rendered.filter(({ data }) => data.category === category).map(({ id, data, Content, props }) => (
+        <details open={id === edited?.id} data-edited={id === edited?.id || undefined}>
           <summary><span>{data.question}</span></summary>
           <div class="org-prose"><Content {...props} /></div>
         </details>

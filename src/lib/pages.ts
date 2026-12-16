@@ -1,4 +1,5 @@
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { visible } from './visible';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 export interface Body {
@@ -10,7 +11,7 @@ type Directory = 'committee' | 'faq' | 'hotlines' | 'plans' | 'speakers';
 export type Edit<K extends Directory> = Body & { id: string; data: CollectionEntry<K>['data'] };
 
 export async function blogPosts() {
-  return (await getCollection('posts')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+  return (await getCollection('posts', visible)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 }
 
 export const primaryJoinFor = (slug: string) => !['blog', 'magazine', 'membership'].includes(slug);
@@ -22,8 +23,10 @@ export async function pageContent(id: string) {
 }
 
 export async function directory<K extends Directory>(collection: K, edited?: Edit<K>) {
-  const entries: CollectionEntry<K>[] = await getCollection(collection);
-  return entries.map(entry => entry.id === edited?.id ? edited : entry)
+  const entries: (CollectionEntry<K> | Edit<K>)[] = (await getCollection(collection)).filter(visible);
+  const index = entries.findIndex(entry => entry.id === edited?.id);
+  if (edited) entries.splice(index < 0 ? entries.length : index, index < 0 ? 0 : 1, edited);
+  return entries
     .sort((a, b) => a.data.order - b.data.order);
 }
 

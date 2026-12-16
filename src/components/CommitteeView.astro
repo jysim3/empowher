@@ -10,4 +10,4 @@ const people = await directory('committee', edited);
 ---
 <OrgIntro {...data} />
 <section class="section committee-intro">{data.image && <Photo src={data.image} alt="Committee" />}<div class="org-prose"><slot /></div></section>
-<section class="section"><div class="people-list">{people.map(({data}) => <article><h2>{data.name}</h2><p class="label">{data.role}</p></article>)}</div></section>
+<section class="section"><div class="people-list">{people.map(({id, data}) => <article data-edited={id === edited?.id || undefined}><h2>{data.name}</h2><p class="label">{data.role}</p></article>)}</div></section>

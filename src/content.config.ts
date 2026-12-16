@@ -23,6 +23,19 @@ const finishedUnlessHidden = (...fields: string[]) =>
       if (!entry[field]) context.addIssue({ code: "custom", path: [field], message: "Required unless hidden" });
     }
   };
+/**
+ * Something hidden in the editor is a draft, so only visible entries are checked.
+ * Pages must leave hidden ones out with `visible`: a draft may lack fields its type promises.
+ */
+const draftable = <T extends z.ZodType>(finished: T) =>
+  z.record(z.string(), z.unknown()).transform((saved, context): z.output<T> & { hidden?: boolean } => {
+    const { hidden, ...entry } = withoutBlanks(saved) as Record<string, unknown>;
+    if (hidden) return { ...entry, hidden: true } as z.output<T> & { hidden?: boolean };
+    const result = finished.safeParse(entry);
+    if (result.success) return result.data as z.output<T> & { hidden?: boolean };
+    for (const { path, message } of result.error.issues) context.addIssue({ code: "custom", path, message });
+    return z.NEVER;
+  });
 const issueMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const resourceDate = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().slice(0, 10) : value,
@@ -82,7 +95,7 @@ const home = defineCollection({
 const members = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/members" }),
   schema: ({ image }) =>
-    z.preprocess(withoutBlanks, z
+    draftable(z
       .object({
         name: z.string().min(1),
         role: z.string().min(1),
@@ -94,8 +107,8 @@ const members = defineCollection({
         languages: z.string().min(1).optional(),
         portrait: image().optional(),
         banner: image().optional(),
-        sourceUrl: webUrl,
-        sourcePortrait: webUrl,
+        sourceUrl: webUrl.optional(),
+        sourcePortrait: webUrl.optional(),
         portraitAlt: z.string().min(1),
         sourceBanner: webUrl.optional(),
         bannerAlt: z.string().min(1).optional(),
@@ -110,7 +123,7 @@ const members = defineCollection({
 
 const plans = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/plans" }),
-  schema: z.preprocess(withoutBlanks, z
+  schema: draftable(z
     .object({
       name: z.string().min(1),
       yearlyPrice: z.number().nonnegative(),
@@ -200,7 +213,7 @@ const pages = defineCollection({
 const committee = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/committee" }),
   schema: ({ image }) =>
-    z.preprocess(withoutBlanks, z
+    draftable(z
       .object({
         name: z.string().min(1),
         role: z.string().min(1),
@@ -215,7 +228,7 @@ const committee = defineCollection({
 const speakers = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/speakers" }),
   schema: ({ image }) =>
-    z.preprocess(withoutBlanks, z
+    draftable(z
       .object({
         name: z.string().min(1),
         title: z.string().min(1),
@@ -246,7 +259,7 @@ const sponsors = defineCollection({
 
 const faq = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/faq" }),
-  schema: z.preprocess(withoutBlanks, z
+  schema: draftable(z
     .object({
       question: z.string().min(1),
       category: z.string().min(1),
@@ -257,7 +270,7 @@ const faq = defineCollection({
 
 const hotlines = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/hotlines" }),
-  schema: z.preprocess(withoutBlanks, z
+  schema: draftable(z
     .object({
       name: z.string().min(1),
       description: z.string().min(1).optional(),
@@ -272,7 +285,7 @@ const hotlines = defineCollection({
 const posts = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
-    z.preprocess(withoutBlanks, z.object({
+    draftable(z.object({
       title: z.string().min(1),
       published: isoDateTime,
       updated: isoDateTime.optional(),
@@ -283,7 +296,7 @@ const posts = defineCollection({
       coverImage: image().optional(),
       sourceImage: webUrl.optional(),
       imageAlt: z.string().min(1).optional(),
-      sourceUrl: webUrl,
+      sourceUrl: webUrl.optional(),
     }).strict()),
 });
 

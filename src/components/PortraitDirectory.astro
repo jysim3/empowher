@@ -2,11 +2,11 @@
 import Photo from './Photo.astro';
 import type { Body } from '../lib/pages';
 import type { CollectionEntry } from 'astro:content';
-interface Props { people: (Body & { data: CollectionEntry<'speakers'>['data'] })[]; }
-const { people } = Astro.props;
+interface Props { people: (Body & { id: string; data: CollectionEntry<'speakers'>['data'] })[]; editedId?: string; }
+const { people, editedId } = Astro.props;
 ---
 <div class="portrait-directory with-biographies">
-  {people.map(({ data, Content, props }) => <article class="portrait-entry">
+  {people.map(({ id, data, Content, props }) => <article class="portrait-entry" data-edited={id === editedId || undefined}>
     <div class="portrait-heading"><figure>{data.photo ? <Photo src={data.photo} alt={data.photoAlt ?? data.name} /> : <span class="member-portrait-missing" aria-hidden="true" />}</figure>
       <div class="portrait-copy"><h2>{data.name}</h2><p class="label">{data.title}</p>{data.location && <p class="portrait-location">{data.location}</p>}</div></div>
     <div class="org-prose speaker-bio"><Content {...props} /></div>

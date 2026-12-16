@@ -16,8 +16,8 @@ const tel = (phone: string) => phone.replace(/[^\d+]/g, '');
 </section>
 <section class="section">
   <div class="service-list">
-    {services.map(({ data }) => (
-      <article>
+    {services.map(({ id, data }) => (
+      <article data-edited={id === edited?.id || undefined}>
         <h2>{data.name}</h2>
         <p>{data.phoneNumbers.map((phone, index) => <>{index > 0 ? ' or ' : ''}<a href={`tel:${tel(phone)}`}>{phone}</a></>)}</p>
         {data.hours && <p>{data.hours}</p>}

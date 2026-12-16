@@ -23,7 +23,7 @@ export async function getSponsors(slug: string) {
   const { data } = await client.queries.sponsorsConnection(all);
   return withEdited(data.sponsorsConnection.edges, slug, edited.data.sponsors)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .map(({ name, logo }) => ({ name: name ?? '', logo: photoUrl(logo) }));
+    .map(({ name, logo, _sys }) => ({ name: name ?? '', logo: photoUrl(logo), edited: _sys.filename === slug }));
 }
 
 /** With a slug the issue is being edited; without one, the coming-soon line is. */

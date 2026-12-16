@@ -23,3 +23,10 @@ export const positive = (name: string, label: string) => ({
   ui: { validate: (v: unknown) => Number.isSafeInteger(Number(v)) && Number(v) > 0 ? undefined : 'Use a whole number, 1 or more' },
 });
 export const order = { ...positive('order', 'Position on the page'), description: '1 is shown first.' };
+
+export const slugify = (text = '') =>
+  text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const hidden = {
+  name: 'hidden', label: 'Hide from the website', type: 'boolean',
+  description: 'Turn this off when it is ready for everyone to see.',
+};

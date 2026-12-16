@@ -9,8 +9,9 @@ const LocalTime = wrapFieldsWithMeta(({ input }) => (
 
 // Tina's "create" screen has no live preview. So it asks only for what names the item, saves it
 // hidden, and then opens it beside its preview, where the rest is filled in.
-const asked = ['title', 'start', 'name', 'issueNumber'];
-const previews: Record<string, string> = { events: 'events', sponsors: 'sponsors', issues: 'magazine' };
+const asked = ['title', 'start', 'name', 'issueNumber', 'question'];
+const asksFor = (formId: string, field: string) =>
+  asked.includes(field) && !(field === 'title' && formId.includes('/speakers/')); // a speaker's job title
 
 // Tina's empty panel talks to developers; say what to do instead.
 const emptyPanel = `
@@ -53,7 +54,7 @@ export function setUpEditor(cms: TinaCMS) {
   const shorten = (plugin: any) => {
     const Original = plugin.Component;
     plugin.Component = (props: any) =>
-      (props.tinaForm?.crudType === 'create' && !asked.includes(props.field.name)) ||
+      (props.tinaForm?.crudType === 'create' && !asksFor(props.tinaForm.id, props.field.name)) ||
       !showPageField(props.tinaForm?.id ?? '', props.field.name) ? null : <Original {...props} />;
     return plugin;
   };
@@ -71,11 +72,11 @@ export function setUpEditor(cms: TinaCMS) {
 
   cms.events.subscribe('alerts:add', ({ alert }: any) => {
     const collection = window.location.hash.match(/^#\/collections\/new\/([^/]+)/)?.[1];
-    if (!collection || !previews[collection] || alert.message !== 'Document created!') return;
+    if (!collection || alert.message !== 'Document created!') return;
     const form = cms.state.forms.find(({ tinaForm }: any) => tinaForm.id === cms.state.activeFormId);
     const filename = form?.tinaForm.values?.filename;
     // Tina goes back to the list 10 ms after this message; open the preview after that.
-    if (filename) setTimeout(() => { window.location.hash = `#/~/preview/${previews[collection]}/${filename}/`; }, 100);
+    if (filename) setTimeout(() => { window.location.hash = `#/~/preview/${collection === 'issues' ? 'magazine' : collection}/${filename}/`; }, 100);
   });
   return cms;
 }
