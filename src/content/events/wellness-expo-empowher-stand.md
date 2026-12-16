@@ -1,7 +1,7 @@
 ---
 title: "Wellness Expo - EmpowHER Stand"
-start: "2026-07-25T10:00:00+10:00"
-end: "2026-07-25T16:00:00+10:00"
+start: "2026-07-25T10:00"
+end: "2026-07-25T16:00"
 venue: "Writing NSW"
 locality: "Lilyfield"
 address: "Callan Park, Balmain Rd, Lilyfield NSW 2040, Australia"

@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Coffee Meetup February 2026"
-start: "2026-02-28T09:30:00+11:00"
-end: "2026-02-28T10:30:00+11:00"
+start: "2026-02-28T09:30"
+end: "2026-02-28T10:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

@@ -7,6 +7,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Head from '../../components/Head.astro';
+import { eventTimeZone } from '../../lib/event-time';
 import { withBase } from '../../lib/url';
 import '../../styles/tokens.css';
 import '../../styles/global.css';
@@ -25,7 +26,7 @@ const { data } = event;
 const { Content } = await render(event);
 const now = new Date();
 const isOpen = Boolean(data.start && data.start >= now && (!data.status || data.status === 'scheduled'));
-const timeZone = data.locality === 'Hong Kong' ? 'Asia/Hong_Kong' : 'Australia/Sydney';
+const timeZone = eventTimeZone(data.locality);
 const dateParts = data.start ? new Intl.DateTimeFormat('en-AU', {
   day: '2-digit', month: 'short', weekday: 'long', year: 'numeric', timeZone,
 }).formatToParts(data.start) : [];

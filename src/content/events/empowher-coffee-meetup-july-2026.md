@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Coffee Meetup July 2026"
-start: "2026-07-30T09:30:00+10:00"
-end: "2026-07-30T11:00:00+10:00"
+start: "2026-07-30T09:30"
+end: "2026-07-30T11:00"
 venue: "Sip Hour Coffee"
 locality: "Homebush West"
 address: "101 The Crescent, Homebush West NSW 2140, Australia"

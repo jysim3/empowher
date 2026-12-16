@@ -1,0 +1,126 @@
+# Forms for the Pages CMS editing screen (app.pagescms.org). Keep the fields in step
+# with src/content.config.ts: a save that breaks the schema cannot be published.
+media:
+  - name: event-photos
+    label: Event photos
+    input: src/assets/events
+    output: ../../assets/events
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+  - name: sponsor-logos
+    label: Sponsor logos
+    input: src/assets/org/sponsors
+    output: ../../assets/org/sponsors
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+  - name: magazine-covers
+    label: Magazine covers
+    input: src/assets/magazine
+    output: ../../assets/magazine
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  - name: events
+    label: Events
+    type: collection
+    path: src/content/events
+    filename: "{primary}-{start}.md"
+    # Posts link to events, and a deleted or renamed one would stop the site publishing. Cancel events instead.
+    operations: { rename: false, delete: false }
+    view:
+      fields: [title, start, venue, status]
+      primary: title
+      search: [title, venue, locality]
+      default: { sort: start, order: desc }
+    fields:
+      - { name: title, label: Event name, type: string, required: true }
+      - name: status
+        label: Status
+        type: select
+        default: scheduled
+        options:
+          values:
+            - { value: scheduled, label: Open for registration }
+            - { value: sold-out, label: Sold out }
+            - { value: closed, label: Registration closed }
+            - { value: cancelled, label: Cancelled }
+      # The blank defaults matter: without them an event with no date opens with today's date filled in.
+      - name: start
+        label: Starts
+        description: Local time where the event is held. Leave empty to show "Date to be confirmed".
+        type: date
+        default: ""
+        options: { time: true }
+      - { name: end, label: Ends, type: date, default: "", options: { time: true } }
+      - { name: venue, label: Venue, description: "For example: Cafe Botanica", type: string, required: true }
+      - { name: locality, label: Suburb, description: "For example: Rhodes. For events in Hong Kong write Hong Kong, so the time is right.", type: string, required: true }
+      - { name: address, label: Full address, type: string, required: true }
+      - { name: summary, label: Short summary, description: One or two sentences shown in the events list., type: text, required: true }
+      - name: registrationUrl
+        label: Registration link
+        description: The event's page on Wix, starting with https://
+        type: string
+        required: true
+        pattern: { regex: '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([/?#]\S*)?$', message: "Paste the full link, starting with https://" }
+      - { name: image, label: Photo or poster, type: image, options: { media: event-photos } }
+      - { name: imageAlt, label: Photo description, description: Read aloud to people who cannot see the photo., type: string }
+      - { name: body, label: Full description, type: rich-text, options: { media: false } }
+
+  - name: sponsors
+    label: Sponsors
+    type: collection
+    path: src/content/sponsors
+    filename: "{primary}.md"
+    operations: { rename: false }
+    view:
+      fields: [logo, name, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Sponsor name, type: string, required: true }
+      - { name: logo, label: Logo, type: image, options: { media: sponsor-logos } }
+      - { name: order, label: Position on the page, description: 1 is shown first., type: number, required: true, options: { min: 1, step: 1 } }
+
+  - name: magazine
+    label: Magazine
+    type: group
+    items:
+      - name: issues
+        label: Issues
+        type: collection
+        path: src/content/issues
+        filename: "issue-{issueNumber}.json"
+        operations: { rename: false }
+        view:
+          fields: [cover, title, issueNumber, date]
+          primary: title
+          default: { sort: issueNumber, order: desc }
+        fields:
+          - { name: issueNumber, label: Issue number, type: number, required: true, options: { min: 1, step: 1 } }
+          - { name: title, label: Cover description, description: "For example: EmpowHER Magazine issue 4 cover", type: string, required: true }
+          - name: date
+            label: Month published
+            description: "Year and month, for example: 2026-11"
+            type: string
+            pattern: { regex: '^\d{4}-(0[1-9]|1[0-2])$', message: "Write the year and month like 2026-11" }
+          - { name: cover, label: Cover picture, type: image, required: true, options: { media: magazine-covers } }
+          - name: issuuUrl
+            label: Reading link
+            description: The issue's page on Issuu, starting with https://
+            type: string
+            required: true
+            pattern: { regex: '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([/?#]\S*)?$', message: "Paste the full link, starting with https://" }
+      - name: magazine-notice
+        label: Coming soon line
+        type: file
+        path: src/data/magazine.json
+        fields:
+          - { name: comingSoon, label: Coming soon line, description: Shown under the issues. Leave empty to hide it., type: string }
+
+settings:
+  content:
+    merge: true

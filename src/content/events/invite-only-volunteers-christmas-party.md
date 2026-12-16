@@ -1,7 +1,7 @@
 ---
 title: "INVITE ONLY: EmpowHER Volunteers Potluck Christmas Party"
-start: "2026-11-24T18:00:00+11:00"
-end: "2026-11-24T21:00:00+11:00"
+start: "2026-11-24T18:00"
+end: "2026-11-24T21:00"
 venue: "The Recreation Centre (Canva Room)"
 locality: "Rhodes"
 address: "6 Gauthorpe St, Rhodes NSW 2138, Australia"

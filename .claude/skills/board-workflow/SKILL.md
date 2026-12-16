@@ -8,8 +8,9 @@ description: Manage tracker items at https://github.com/jysim3/empowher/issues a
 Board constants: owner `jysim3`, repo `empowher`, board `https://github.com/jysim3/empowher/issues`, trunk
 `main`, helper `python3 scripts/board.py`.
 
-Work never lands directly on `main`. Every change goes onto a branch, gets a PR,
-and merges from there with squash merge.
+Developer and agent work never lands directly on `main`: it goes onto a branch, gets a
+PR, and merges from there with squash merge. Content saves from the Pages CMS editing
+screen are the one exception, so fetch `origin/main` before branching or rebasing.
 
 ## Helper script
 

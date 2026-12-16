@@ -1,7 +1,7 @@
 ---
 title: "Ask R U Ok? It's Okay to Not Be Okay! Family Day!"
-start: "2024-09-07T10:30:00+10:00"
-end: "2024-09-07T13:30:00+10:00"
+start: "2024-09-07T10:30"
+end: "2024-09-07T13:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

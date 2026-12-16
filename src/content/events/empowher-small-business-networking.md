@@ -1,7 +1,7 @@
 ---
 title: "EmpowHer Small Business Networking"
-start: "2024-09-18T18:00:00+10:00"
-end: "2024-09-18T20:00:00+10:00"
+start: "2024-09-18T18:00"
+end: "2024-09-18T20:00"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6, 42 Walker Street, Rhodes NSW 2138"

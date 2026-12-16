@@ -1,6 +1,5 @@
 ---
 title: "Cancer Awareness Tea Tasting"
-dateTbd: true
 venue: "Location is TBD"
 locality: "Sydney"
 address: "Location is TBD"

@@ -1,7 +1,7 @@
 ---
 title: "Hong Kong R U OK OK? Youth Mental Health Day! 你OK嗎？青少年心靈健康"
-start: "2026-10-15T12:30:00+08:00"
-end: "2026-10-15T14:00:00+08:00"
+start: "2026-10-15T12:30"
+end: "2026-10-15T14:00"
 venue: "CTMP Performance Lab"
 locality: "Hong Kong"
 address: "5 樓 a3 室, 109 Yuen Long On Lok Rd, Yuen Long, New Territories, Hong Kong"

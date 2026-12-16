@@ -1,7 +1,7 @@
 ---
 title: "EmpowHER Coffee Meetup for Women 50plus"
-start: "2026-10-14T10:00:00+11:00"
-end: "2026-10-14T11:30:00+11:00"
+start: "2026-10-14T10:00"
+end: "2026-10-14T11:30"
 venue: "Cafe Botanica"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

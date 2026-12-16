@@ -1,7 +1,7 @@
 ---
 title: "Empowher's First Anniversary Celebration!"
-start: "2025-11-18T18:30:00+11:00"
-end: "2025-11-18T20:30:00+11:00"
+start: "2025-11-18T18:30"
+end: "2025-11-18T20:30"
 venue: "Macquarie Park"
 locality: "Macquarie Park"
 address: "Level 18/388 Lane Cove Rd, Macquarie Park NSW 2113, Australia"

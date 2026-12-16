@@ -1,7 +1,7 @@
 ---
 title: "Martial Arts (Ving Tsun) for Kids with Autism"
-start: "2026-06-06T10:00:00+10:00"
-end: "2026-06-06T12:00:00+10:00"
+start: "2026-06-06T10:00"
+end: "2026-06-06T12:00"
 venue: "YANG VING TSUN ACADEMY"
 locality: "Homebush West"
 address: "suite 1/8 Henley Rd, Homebush West NSW 2140, Australia"

@@ -1,7 +1,7 @@
 ---
 title: "EmpowHer Small Business Showcase with Sally Sitou"
-start: "2024-06-19T18:00:00+10:00"
-end: "2024-06-19T20:00:00+10:00"
+start: "2024-06-19T18:00"
+end: "2024-06-19T20:00"
 venue: "The Connection Room 2"
 locality: "Rhodes"
 address: "30 Shoreline Dr, Rhodes NSW 2138, Australia"

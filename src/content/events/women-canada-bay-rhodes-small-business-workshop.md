@@ -1,7 +1,7 @@
 ---
 title: "Women CANada Bay Rhodes-Small Business Workshop"
-start: "2024-05-29T18:00:00+10:00"
-end: "2024-05-29T20:00:00+10:00"
+start: "2024-05-29T18:00"
+end: "2024-05-29T20:00"
 venue: "Rhodes"
 locality: "Rhodes"
 address: "Shop 6/42 Walker St, Rhodes NSW 2138, Australia"

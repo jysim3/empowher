@@ -1,7 +1,7 @@
 ---
 title: "Community Event - SYDNEY Jigsaw Puzzle Buy Swap Sell"
-start: "2026-02-07T10:00:00+11:00"
-end: "2026-02-07T12:30:00+11:00"
+start: "2026-02-07T10:00"
+end: "2026-02-07T12:30"
 venue: "Rivers Edge Church"
 locality: "Newington"
 address: "unit 7/2 Holker St, Newington NSW 2127, Australia"

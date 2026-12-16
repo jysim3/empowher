@@ -1,7 +1,7 @@
 ---
 title: "EmpowHer POUND Rockout Workout"
-start: "2024-09-22T09:30:00+10:00"
-end: "2024-09-22T10:10:00+10:00"
+start: "2024-09-22T09:30"
+end: "2024-09-22T10:10"
 venue: "Wentworth Point"
 locality: "Wentworth Point"
 address: "5 Burroway Rd, Wentworth Point NSW 2127, Australia"

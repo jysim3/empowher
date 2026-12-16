@@ -33,20 +33,22 @@ This is a single-tenant site. Astro's loader-based content collections are defin
 
 | Collection | File type | Fields | Who edits |
 |---|---|---|---|
-| `events` | Markdown | Title, optional start/end or date-TBD state, venue, locality, address, summary, registration URL, optional local/source image metadata and status; body description | Committee through the later editing screen |
+| `events` | Markdown | Title, optional local start/end times (no start means date to be confirmed), venue, locality, address, summary, registration URL, optional local/source image metadata and status; body description | Site manager through Pages CMS |
 | `members` | Markdown | Name, role/business, optional portrait/banner, image sources and alt text, optional contact fields and links, home feature flag/order; body profile | Committee through the later editing screen |
 | `plans` | JSON | Name, numeric yearly price, short home summary, full description, short home benefits, full membership-page benefits, checkout URL, order | Committee through the later editing screen |
-| `issues` | JSON | Title, issue number, optional confirmed month, cover, Issuu URL | Committee through the later editing screen |
+| `issues` | JSON | Title, issue number, optional confirmed month, cover, Issuu URL | Site manager through Pages CMS |
 | `resources` | Markdown | Title, type, topics, optional date, summary, exactly one hosted file or external URL, action metadata, optional publisher/cover/file metadata/order | Committee through direct repository editing |
 | `pages` | Markdown | Title, lede, source URL and optional image; body long-form copy | Imported from the captured public site |
 | `committee`, `speakers` | Markdown | Name, role/title, order and optional portrait metadata; speaker body biography | Imported from the captured public site |
-| `sponsors` | Markdown | Name, tier/order and optional logo/link metadata | Imported from the captured public site |
+| `sponsors` | Markdown | Name, tier/order and optional logo/link metadata | Site manager through Pages CMS |
 | `faq` | Markdown | Question, category and order; body answer | Imported from the captured public site |
 | `hotlines` | Markdown | Service, description, phones, hours, link and order | Imported from the captured public site |
 | `programs` | Markdown | Title, label, lede, order, source URLs, optional hero/related event slugs/gallery; body long-form copy | Imported from the captured public site |
 | `galleries` | Markdown | Title, optional source-stated date, order, source URLs and photo source/local/alt metadata | Imported from the captured public site |
 
-`src/data/site.ts` is a typed singleton for site-wide and home-page copy that is not a repeatable content item, including navigation, hero, highlights, cover lines and quote. All content is public and build-time only. Direct repository editing is the current path; the later editor will write these same files through external authentication and trigger a rebuild.
+`src/data/site.ts` is a typed singleton for site-wide and home-page copy that is not a repeatable content item, including navigation, hero, highlights, cover lines and quote. All content is public and build-time only. `src/data/magazine.json` holds the magazine page's coming-soon line. Content outside the Pages CMS trial is edited directly in the repository.
+
+`.pages.yml` defines the Pages CMS forms. Its fields must match `src/content.config.ts`: change both together, because a save that fails the schema cannot be published. `settings.content.merge` keeps front matter the forms do not show. Each save is a commit to `main`, which runs the deploy workflow; if that fails, the live site stays as it was and the workflow opens an issue assigned to the repository owner.
 
 Hosted resource files live in `public/downloads/`. `python3 scripts/build-resources.py` validates those files, refreshes their type, size and page metadata, and generates a first-page cover when PDF tools are available. Its `--check` mode reports stale metadata without changing files.
 
@@ -70,7 +72,7 @@ Pushes to `main` deploy `dist/` to the public GitHub Pages project site at <http
 
 ## Captured event import
 
-`python3 scripts/import-events.py content` reproducibly imports all captured Wix event detail pages into the events collection without network access. Full descriptions come from the event's Ricos rich-content document in the git-ignored, machine-local `reference/original-site/html/` capture; individual events fall back to the shorter plain-text capture when no matching rich content is available. If the entire HTML capture directory is absent, the command warns clearly and preserves existing event bodies, including with `--force`. It otherwise preserves an existing Markdown body unless passed `--force`. `python3 scripts/import-events.py images` is the separate networked step: it downloads missing first images through Wix's 1200 by 1200 fit endpoint into `src/assets/events/`, converts posters to JPEG where supported, then attaches their relative paths to the event frontmatter. Both commands are idempotent.
+`python3 scripts/import-events.py content` reproducibly imports all captured Wix event detail pages into the events collection without network access. Full descriptions come from the event's Ricos rich-content document in the git-ignored, machine-local `reference/original-site/html/` capture; individual events fall back to the shorter plain-text capture when no matching rich content is available. If the entire HTML capture directory is absent, the command warns clearly and preserves existing event bodies, including with `--force`. It writes only events that have no file yet and never deletes one, so entries added or edited in Pages CMS survive; `--force` replaces captured events, including those edits. `python3 scripts/import-events.py images` is the separate networked step: it downloads missing first images through Wix's 1200 by 1200 fit endpoint into `src/assets/events/`, converts posters to JPEG where supported, then attaches their relative paths to the event frontmatter. Both commands are idempotent.
 
 ## Later-phase boundary
 
@@ -78,4 +80,4 @@ Organisation content is imported with `python3 scripts/import-org.py content`. I
 
 Programme and gallery content is imported offline with `python3 scripts/import-programs.py content`; `audit` reports capture word and photo selection counts. Its separate `images` command fetches the selected whole photos and attaches them to gallery entries. Programme and gallery pages remain buildable before images are downloaded.
 
-Transactions stay behind outbound HTTPS links, so the static information architecture does not depend on a future provider. Replacing Wix requires separate decisions on identity, privacy, payments, refunds, migration and administration. GitHub Pages has no application server, so the committee editing screen will require an external authentication and Git-writing service.
+Transactions stay behind outbound HTTPS links, so the static information architecture does not depend on a future provider. Replacing Wix requires separate decisions on identity, privacy, payments, refunds, migration and administration. GitHub Pages has no application server, so Pages CMS supplies sign-in and Git writes for the editing screen.

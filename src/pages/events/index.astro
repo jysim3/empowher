@@ -8,6 +8,7 @@ import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Head from '../../components/Head.astro';
 import { siteSettings } from '../../data/site';
+import { eventTimeZone } from '../../lib/event-time';
 import { withBase } from '../../lib/url';
 import '../../styles/tokens.css';
 import '../../styles/global.css';
@@ -24,7 +25,7 @@ const past = datedEvents
 const undated = allEvents.filter((event) => !event.data.start);
 const pastByYear = new Map<number, typeof past>();
 for (const event of past) {
-  const timeZone = event.data.locality === 'Hong Kong' ? 'Asia/Hong_Kong' : 'Australia/Sydney';
+  const timeZone = eventTimeZone(event.data.locality);
   const year = Number(new Intl.DateTimeFormat('en-AU', { year: 'numeric', timeZone }).format(event.data.start!));
   pastByYear.set(year, [...(pastByYear.get(year) ?? []), event]);
 }
