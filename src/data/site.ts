@@ -15,22 +15,4 @@ export const siteSettings = {
   eventsUrl: '/events',
   magazineUrl: '/magazine',
   aboutUrl: '/about',
-  hero: {
-    eyebrow: "A women's network · Sydney Inc.",
-    headline: 'Empowering women.',
-    headlineEmphasis: 'Building futures.',
-    lede: "At EmpowHER, we create a safe and supportive space where women can connect, grow, and achieve their dreams together. Join us and be part of a movement that's changing the world, one woman at a time.",
-  },
-  highlights: [
-    { title: 'Event highlight', text: 'Empowering Wellness Expo, a free day for the whole family', href: '/programs/wellness-expo' },
-    { title: 'Coffee meetup', text: 'Last Saturday every month, women only', href: '/programs/coffee-meetup' },
-    { title: 'Membership', text: 'Bronze, Silver and Gold from $20 a year', href: '/membership' },
-  ],
-  cover: {
-    tag: 'Women supporting women',
-    pill: 'Rise. Lead. Shine.',
-    line: 'EmpowHER Women',
-    credit: 'Sharon Zhang, Vice Chairwoman',
-  },
-  quote: { text: '“Behind every great woman... is another great woman.”', attribution: 'Kate Hodges' },
 } as const;

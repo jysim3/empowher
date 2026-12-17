@@ -1,4 +1,5 @@
 ---
+label: "Our organisation"
 image: "../../assets/org/pages/about.jpg"
 title: "About EmpowHER Sydney"
 lede: "A safe space for women to meet and find support."

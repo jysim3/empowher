@@ -1,0 +1,19 @@
+---
+import Layout from './Layout.astro';
+import PageView from './PageView.astro';
+import { pageContent, primaryJoinFor } from '../lib/pages';
+
+const { slug } = Astro.props;
+const page = await pageContent(slug);
+const { title, lede } = page.data;
+const descriptions: Record<string, string> = {
+  events: "Browse upcoming and past EmpowHER Sydney events.",
+  women: "Meet the women of EmpowHER Sydney and discover their journeys, businesses and work.",
+  blog: "News, ideas and community stories from EmpowHER Sydney.",
+  magazine: "Read every free digital issue of EmpowHER Magazine.",
+  membership: "Compare EmpowHER Sydney's Bronze, Silver and Gold yearly membership plans.",
+};
+---
+<Layout title={`${title} · EmpowHER Sydney`} description={descriptions[slug] ?? lede ?? title} primaryJoin={primaryJoinFor(slug)}>
+  <PageView slug={slug} page={page} />
+</Layout>

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { plainText, pageContent, type Body } from '../lib/pages';
+import { withBase } from '../lib/url';
+
+interface Props { data: CollectionEntry<'pages'>['data']; volunteer?: Body & { data: CollectionEntry<'pages'>['data'] }; }
+const { data, volunteer = await pageContent('volunteer-intro') } = Astro.props;
+const Volunteer = volunteer.Content;
+---
+<OrgIntro {...data} />
+<section class="section org-prose"><slot /></section>
+<section class="section"><div class="involvement-list">
+  {data.cards?.map(card => (
+    <article>
+      <div><h2>{card.title}</h2><p set:html={plainText(card.text)} /></div>
+      <a class="text-link" href={withBase(card.href)}>{card.linkLabel}</a>
+    </article>
+  ))}
+</div></section>
+<section class="section org-prose"><h2>{volunteer.data.label}</h2><Volunteer {...volunteer.props} /><p><a class="text-link" href="https://www.empowhersydney.com/volunteer">Volunteer application</a></p></section>

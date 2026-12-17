@@ -13,16 +13,22 @@
     "validate": "astro check && astro build && python3 scripts/check-links.py",
     "validate:pages": "SITE_URL=https://jysim3.github.io BASE_PATH=/empowher astro build && python3 scripts/check-links.py --base /empowher",
     "reports:index": "python3 scripts/reports-index.py",
-    "astro": "astro"
+    "astro": "astro",
+    "edit:trial": "tinacms dev -c \"astro dev --config astro.tina.config.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "@fontsource/oswald": "^5.3.0",
-    "astro": "^7.4.13"
+    "@tinacms/astro": "^0.8.0",
+    "astro": "^7.4.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tinacms": "^3.15.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@tinacms/cli": "^4.0.5",
     "typescript": "^6.0.3"
   }
 }

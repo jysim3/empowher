@@ -1,4 +1,5 @@
 ---
+label: "Our team"
 image: "../../assets/org/pages/committee.jpg"
 title: "Official 2026/2027 EmpowHER Committee Members"
 lede: "Welcome to our Empowering Women Team!"

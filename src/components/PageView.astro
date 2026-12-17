@@ -1,0 +1,42 @@
+---
+import AboutView from './AboutView.astro';
+import ContactView from './ContactView.astro';
+import WomensHealthView from './WomensHealthView.astro';
+import GetInvolvedView from './GetInvolvedView.astro';
+import SponsorsView from './SponsorsView.astro';
+import CommitteeView from './CommitteeView.astro';
+import FaqView from './FaqView.astro';
+import SpeakersView from './SpeakersView.astro';
+import HotlineView from './HotlineView.astro';
+import ProgramsView from './ProgramsView.astro';
+import GalleryView from './GalleryView.astro';
+import EventsView from './EventsView.astro';
+import WomenView from './WomenView.astro';
+import MembershipView from './MembershipView.astro';
+import BlogView from './BlogView.astro';
+import MagazineView from './MagazineView.astro';
+import { pageContent } from '../lib/pages';
+
+const views = {
+  'about': AboutView,
+  'contact': ContactView,
+  'womens-health': WomensHealthView,
+  'get-involved': GetInvolvedView,
+  'sponsors-intro': SponsorsView,
+  'committee': CommitteeView,
+  'faq': FaqView,
+  'speakers': SpeakersView,
+  'hotline': HotlineView,
+  'programs': ProgramsView,
+  'gallery': GalleryView,
+  'events': EventsView,
+  'women': WomenView,
+  'membership': MembershipView,
+  'blog': BlogView,
+  'magazine': MagazineView,
+};
+const { slug, page = await pageContent(slug), ...overrides } = Astro.props;
+const View = views[slug as keyof typeof views];
+const { Content, data, props } = page;
+---
+<View data={data} {...overrides}><Content {...props} /></View>

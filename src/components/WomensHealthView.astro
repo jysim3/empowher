@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { withBase } from '../lib/url';
+
+interface Props { data: CollectionEntry<'pages'>['data']; }
+const { data } = Astro.props;
+---
+<OrgIntro {...data} />
+<section class="section org-prose"><slot /><p><a class="text-link" href={withBase('/resources')}>Browse health guides and checklists</a></p></section>

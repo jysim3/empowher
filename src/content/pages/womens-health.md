@@ -1,4 +1,5 @@
 ---
+label: "Health and safety"
 image: "../../assets/org/pages/womens-health.jpg"
 title: "Women's Health Information"
 lede: "Resources to help you better understand your body, health, and overall wellness."

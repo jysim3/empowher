@@ -1,0 +1,6 @@
+---
+interface Props { value: string; }
+// Tina otherwise prints the original Markdown's inline emphasis tags as visible text.
+const tag = ['<em>', '</em>', '<strong>', '</strong>'].find(tag => tag === Astro.props.value);
+---
+{tag ? <Fragment set:html={tag} /> : Astro.props.value}

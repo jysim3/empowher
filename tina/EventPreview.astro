@@ -1,0 +1,23 @@
+---
+// Draws the real event page from what is in the form, saved or not.
+import InlineFormat from './InlineFormat.astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import EventArticle from '../src/components/EventArticle.astro';
+import { photoUrl } from './photo';
+import { eventTimeZone, localTimeToDate } from '../src/lib/event-time';
+
+const { event } = Astro.props;
+const zone = eventTimeZone(event.locality ?? '');
+const time = (value?: string) => (value && Number.isFinite(Date.parse(`${value}Z`)) ? localTimeToDate(value, zone) : undefined);
+const data = {
+  title: event.title ?? '', summary: event.summary ?? '', venue: event.venue ?? '',
+  locality: event.locality ?? '', address: event.address ?? '',
+  registrationUrl: event.registrationUrl ?? '', status: event.status ?? undefined,
+  start: time(event.start), end: time(event.end),
+};
+const photo = photoUrl(event.image);
+---
+<EventArticle data={data} hasImage={Boolean(photo)}>
+  {photo && <img slot="image" class="event-detail-image" src={photo} alt={event.imageAlt ?? ''} />}
+  <TinaMarkdown content={event.body} components={{ html_inline: InlineFormat }} />
+</EventArticle>

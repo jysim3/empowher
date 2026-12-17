@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import sharon from '../assets/sharon.jpg';
-import { siteSettings } from '../data/site';
+import Photo from './Photo.astro';
+import type { CollectionEntry } from 'astro:content';
 
-const { cover } = siteSettings;
+interface Props { cover: CollectionEntry<'home'>['data']['cover']; }
+const { cover } = Astro.props;
 ---
 <figure class="cover">
-  <Image src={sharon} alt="Portrait of Sharon Zhang standing with her arms crossed and smiling" widths={[360, 420, 720]} sizes="(max-width: 899px) 100vw, 420px" />
+  <Photo src={cover.photo} alt={cover.alt} widths={[360, 420, 720]} sizes="(max-width: 899px) 100vw, 420px" />
   <div class="scrim" aria-hidden="true"></div>
   <div class="cover-top"><span class="cover-title">Empow<i>HER</i></span><span class="cover-tag label">{cover.tag}</span></div>
   <figcaption class="cover-lines"><span class="cover-pill label">{cover.pill}</span><strong>{cover.line}</strong><span>{cover.credit}</span></figcaption>

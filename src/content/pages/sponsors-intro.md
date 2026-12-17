@@ -1,4 +1,5 @@
 ---
+label: "Partner with us"
 image: "../../assets/org/pages/sponsors-intro.jpg"
 title: "Sponsor us"
 lede: "Impactful Change | Brand Visibility | Corporate Social Responsibility | Networking and Collaboration | Customised Benefits"

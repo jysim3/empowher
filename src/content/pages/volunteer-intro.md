@@ -1,4 +1,5 @@
 ---
+label: "Volunteer with us"
 image: "../../assets/org/pages/volunteer-intro.jpg"
 title: "Join Us as a Volunteer"
 lede: "Our vibrant community of volunteers is at the heart of everything we do."

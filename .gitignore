@@ -5,3 +5,7 @@ dist/
 .persona-logs/
 reference/original-site/html/
 __pycache__/
+
+# TinaCMS trial
+public/admin/
+tina/__generated__/

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+import { getCollection } from 'astro:content';
+import SponsorGrid from './SponsorGrid.astro';
+import { visible } from '../lib/visible';
+import type { ComponentProps } from 'astro/types';
+
+interface Props { data: CollectionEntry<'pages'>['data']; sponsors?: ComponentProps<typeof SponsorGrid>['sponsors']; }
+const { data } = Astro.props;
+const sponsors = Astro.props.sponsors ?? (await getCollection('sponsors', visible))
+  .sort((a, b) => a.data.order - b.data.order).map(({ data }) => data);
+---
+<OrgIntro {...data} />
+<section class="section org-prose"><slot /></section>
+<section class="section"><SponsorGrid sponsors={sponsors} /></section>

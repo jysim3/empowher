@@ -1,0 +1,52 @@
+---
+import { blogPosts } from '../src/lib/pages';
+import InlineFormat from './InlineFormat.astro';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import HomeView from '../src/components/HomeView.astro';
+import MemberView from '../src/components/MemberView.astro';
+import PageView from '../src/components/PageView.astro';
+import PostView from '../src/components/PostView.astro';
+import ProgramView from '../src/components/ProgramView.astro';
+import { photoUrl } from './photo';
+
+const { preview } = Astro.props;
+const { collection, slug, item } = preview;
+const markdown = { content: item?.body, components: { html_inline: InlineFormat } };
+const list = <T,>(items?: T[]) => (items ?? []).filter(Boolean);
+const withPhoto = (group: { photo?: string }) => ({ ...group, photo: photoUrl(group?.photo) });
+
+function pageProps() {
+  if (!item) return preview;
+  const body = { Content: TinaMarkdown, props: markdown };
+  if (collection === 'pages') {
+    const page = { ...body, data: { ...item, image: photoUrl(item.image), cards: list(item.cards), paragraphs: list(item.paragraphs) } };
+    return slug === 'volunteer-intro' ? { slug: 'get-involved', volunteer: page } : { slug, page };
+  }
+  const data = { ...withPhoto(item), phoneNumbers: list(item.phoneNumbers), benefits: list(item.benefits) };
+  const page = collection === 'plans' ? 'membership' : collection === 'hotlines' ? 'hotline' : collection;
+  return { slug: page, edited: { ...body, id: slug, data } };
+}
+
+const posts = collection === 'posts' ? await blogPosts() : [];
+const index = posts.findIndex(post => post.id === slug);
+const published = new Date(item?.published);
+---
+{collection === 'home' ? (
+  <HomeView data={{ ...item, hero: item.hero ?? {}, quote: item.quote ?? {}, highlights: list(item.highlights),
+    cover: withPhoto(item.cover), events: withPhoto(item.events) }} />
+) : collection === 'members' ? (
+  <MemberView data={{ ...item, portrait: photoUrl(item.portrait), banner: photoUrl(item.banner), links: list(item.links) }}>
+    <TinaMarkdown {...markdown} />
+  </MemberView>
+) : collection === 'programs' ? (
+  <ProgramView data={{ ...item, details: list(item.details), schedule: list(item.schedule),
+    structuredSections: list(item.structuredSections), relatedEvents: list(item.relatedEvents) }}>
+    <TinaMarkdown {...markdown} />
+  </ProgramView>
+) : collection === 'posts' ? (
+  <PostView data={{ ...item, coverImage: photoUrl(item.coverImage), tags: list(item.tags), categories: list(item.categories),
+    published: Number.isFinite(published.valueOf()) ? published : posts[index]?.data.published }}
+    previous={posts[index + 1]} next={posts[index - 1]}>
+    <TinaMarkdown {...markdown} />
+  </PostView>
+) : <PageView {...pageProps()} />}

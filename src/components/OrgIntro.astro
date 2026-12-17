@@ -1,0 +1,5 @@
+---
+interface Props { title: string; label: string; lede?: string; }
+const { title, label, lede } = Astro.props;
+---
+<header class="section page-intro stack"><span class="eyebrow label">{label}</span><h1>{title}</h1>{lede && <p class="lede org-lede">{lede}</p>}</header>

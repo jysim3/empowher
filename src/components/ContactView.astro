@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OrgIntro from './OrgIntro.astro';
+
+interface Props { data: CollectionEntry<'pages'>['data']; }
+const { data } = Astro.props;
+---
+<OrgIntro {...data} />
+<section class="section org-prose"><slot /></section>
+<section class="section"><dl class="member-details contact-details">
+  <div><dt class="label">Email</dt><dd><a class="text-link" href="mailto:women@empowhersydney.com">women@empowhersydney.com</a><br /><a class="text-link" href="mailto:sponsorship@empowhersydney.com">sponsorship@empowhersydney.com</a></dd></div>
+  <div><dt class="label">Social Media</dt><dd><a class="text-link" href="https://www.facebook.com/groups/empowhersydney">Facebook</a><br /><a class="text-link" href="https://www.instagram.com/empowhersydney">Instagram</a></dd></div>
+</dl><p class="contact-form-link"><a class="text-link" href="https://www.empowhersydney.com/contactus">Open the contact form on the EmpowHER Sydney website</a></p></section>
