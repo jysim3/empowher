@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild hourly so event lists, booking states and Register buttons are at most an hour old.
+  schedule:
+    - cron: "7 * * * *"
 
 permissions:
   contents: read
@@ -68,6 +71,8 @@ jobs:
           body="The live site still shows the previous version. Change: $COMMIT_URL Build log: $RUN_URL"
           open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then
+            # The hourly rebuild retries the same commit; report each failing commit once.
+            if gh issue view "$open" --json body,comments --jq '[.body, .comments[].body] | join(" ")' | grep -qF "$COMMIT_URL"; then exit 0; fi
             gh issue comment "$open" --body "$body"
           else
             gh issue create --title "$TITLE" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
