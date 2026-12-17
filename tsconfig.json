@@ -1,5 +1,12 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "tina/config.ts", "tina/editor.tsx", "tina/PageLists.tsx", "tina/__generated__", "public/admin"]
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "tina",
+    "public/admin"
+  ]
 }
