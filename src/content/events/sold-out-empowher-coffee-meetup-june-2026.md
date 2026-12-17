@@ -11,6 +11,7 @@ status: "sold-out"
 sourceImage: "https://static.wixstatic.com/media/b14d62_97c1f64dba844218bd35d9d500a50851~mv2.png"
 imageAlt: "SOLD OUT-EmpowHER Coffee Meetup June 2026"
 image: "../../assets/events/sold-out-empowher-coffee-meetup-june-2026.jpg"
+gallery: "coffee-meetup"
 ---
 
 ### Women's Coffee Meetup: A Warm Invitation!

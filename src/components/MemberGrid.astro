@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
 
@@ -11,12 +11,14 @@ interface Props {
 const { members, directory = false } = Astro.props;
 ---
 
-<div class:list={['member-row', { 'member-directory': directory }]}>
-  {members.map((member) => (
+<div class:list={['member-row', directory ? 'member-directory' : 'member-featured']}>
+  {members.map((member, index) => (
     <figure>
       <a href={withBase(`/women/${member.id.replace(/\.md$/, '')}`)} aria-label={`Read ${member.data.name}'s profile`}>
         {member.data.portrait ? (
-          <Image src={member.data.portrait} alt={member.data.portraitAlt} widths={[132, 260, 420]} sizes={directory ? '(max-width: 899px) 50vw, 33vw' : '(max-width: 899px) 132px, 20vw'} />
+          <Photo src={member.data.portrait} alt={member.data.portraitAlt}
+            widths={!directory && index === 0 ? [380, 640, 960] : [180, 360, 540]}
+            sizes={directory ? '(max-width: 800px) 50vw, 33vw' : index === 0 ? '(max-width: 800px) 100vw, 40vw' : '(max-width: 800px) 50vw, 20vw'} />
         ) : <span class="member-portrait-missing" aria-hidden="true"></span>}
         <figcaption><strong>{member.data.name}</strong><span>{member.data.role}</span></figcaption>
       </a>

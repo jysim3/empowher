@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_90f9fdc7b09545c79dfd4322d6776997~mv2.jpg"
 imageAlt: "EmpowHER Coffee Meetup August 2025"
 image: "../../assets/events/empowher-coffee-meetup-august-2025.jpg"
+gallery: "coffee-meetup"
 ---
 
 ### Women's Coffee Meetup: A Warm Invitation!

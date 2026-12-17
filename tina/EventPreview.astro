@@ -13,11 +13,12 @@ const data = {
   title: event.title ?? '', summary: event.summary ?? '', venue: event.venue ?? '',
   locality: event.locality ?? '', address: event.address ?? '',
   registrationUrl: event.registrationUrl ?? '', status: event.status ?? undefined,
+  gallery: event.gallery ?? undefined,
   start: time(event.start), end: time(event.end),
 };
 const photo = photoUrl(event.image);
 ---
-<EventArticle data={data} hasImage={Boolean(photo)}>
-  {photo && <img slot="image" class="event-detail-image" src={photo} alt={event.imageAlt ?? ''} />}
+<EventArticle eventId={event._sys?.filename ?? Astro.params.slug} data={data} hasImage={Boolean(photo)}>
+  {photo && <img slot="image" class="event-detail-image" src={photo} alt={event.imageAlt || data.title} loading="lazy" />}
   <TinaMarkdown content={event.body} components={{ html_inline: InlineFormat }} />
 </EventArticle>

@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_d23e9428c5f5421db05adb679af2c7d4~mv2.png"
 imageAlt: "EmpowHER Coffee Meetup for Women 50plus"
 image: "../../assets/events/empowher-coffee-meetup-for-women-50plus.jpg"
+gallery: "coffee-meetup"
 ---
 
 ### Women's Coffee Meetup for 50plus

@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  photo?: ImageMetadata | string;
+  alt: string;
+  variant: 'home' | 'event';
+  labelledBy?: string;
+}
+
+const { photo, alt, variant, labelledBy } = Astro.props;
+---
+<header class={`cover cover-${variant}`} aria-labelledby={labelledBy}>
+  <Photo class="cover-photo" src={photo} alt={alt} widths={[640, 960, 1440, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="cover-masthead"><slot name="masthead" /></div>
+  <div class="cover-copy">
+    <div class="container cover-layout"><slot /></div>
+  </div>
+</header>

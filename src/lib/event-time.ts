@@ -17,3 +17,8 @@ export function localTimeToDate(local: string, timeZone: EventTimeZone): Date {
   // The second pass corrects times close to a daylight-saving change.
   return new Date(wall - offsetAt(wall - offsetAt(wall)));
 }
+
+/** When an event is over. With no end time, or one before the start (a rescheduled event), a day after it starts. */
+export function eventFinish(start: Date, end?: Date): Date {
+  return end && end > start ? end : new Date(start.valueOf() + 864e5);
+}

@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_1c4058ee93e5427c96e6fde655aa2cfd~mv2.jpg"
 imageAlt: "Cancer Council EmpowerHer Biggest  Morning Tea"
 image: "../../assets/events/cancer-council-empowerher-biggest-morning-tea.jpg"
+gallery: "biggest-morning-tea"
 ---
 
 Join us for Australia's EmpowerHER Biggest Morning Tea!

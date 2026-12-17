@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_91e927c6345b4491872761bedecf74c8~mv2.jpg"
 imageAlt: "Rhodes EmpowHer Coffee MEETUP"
 image: "../../assets/events/rhodes-empowher-coffee-meetup-1.jpg"
+gallery: "coffee-meetup"
 ---
 
 The EmpowHER Network is organising a coffee morning at Café Botanica, Rhodes. It's a great opportunity for women, business owners, and entrepreneurs in the area and beyond to meet and mingle. You can share ideas, make new connections, and enjoy a cuppa in a relaxed setting. Whether you're a professional or just starting, this event is perfect for networking, building relationships, and making new friends. We're here to support each other in empowering you.

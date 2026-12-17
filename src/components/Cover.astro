@@ -1,13 +1,33 @@
 ---
-import Photo from './Photo.astro';
 import type { CollectionEntry } from 'astro:content';
+import CoverFrame from './CoverFrame.astro';
+import { siteSettings } from '../data/site';
+import { eventTimeZone } from '../lib/event-time';
+import { withBase } from '../lib/url';
 
-interface Props { cover: CollectionEntry<'home'>['data']['cover']; }
-const { cover } = Astro.props;
+interface Props {
+  cover: CollectionEntry<'home'>['data']['cover'];
+  hero: CollectionEntry<'home'>['data']['hero'];
+  events: CollectionEntry<'events'>[];
+}
+
+const { cover, hero, events } = Astro.props;
+const { joinUrl, coffeeMeetup } = siteSettings;
 ---
-<figure class="cover">
-  <Photo src={cover.photo} alt={cover.alt} widths={[360, 420, 720]} sizes="(max-width: 899px) 100vw, 420px" />
-  <div class="scrim" aria-hidden="true"></div>
-  <div class="cover-top"><span class="cover-title">Empow<i>HER</i></span><span class="cover-tag label">{cover.tag}</span></div>
-  <figcaption class="cover-lines"><span class="cover-pill label">{cover.pill}</span><strong>{cover.line}</strong><span>{cover.credit}</span></figcaption>
-</figure>
+<CoverFrame photo={cover.photo} alt={cover.alt} variant="home" labelledBy="home-title">
+  <span slot="masthead">Empow<i>HER</i></span>
+  <div>
+    <h1 id="home-title">{hero.headline} <i>{hero.headlineEmphasis}</i></h1>
+    <p class="lede">{hero.lede}</p>
+    <a class="button" href={withBase(joinUrl)}>Join now</a>
+  </div>
+  <ul class="cover-events" aria-label="Upcoming events">
+    {events.slice(0, 3).map(({ id, data }) => (
+      <li><a href={withBase(`/events/${id}`)}>
+        <time datetime={data.start!.toISOString()}>{new Intl.DateTimeFormat('en-AU', { day: 'numeric', timeZone: eventTimeZone(data.locality) }).format(data.start)}<small>{new Intl.DateTimeFormat('en-AU', { month: 'short', timeZone: eventTimeZone(data.locality) }).format(data.start)}</small></time>
+        <span>{data.title}</span>
+      </a></li>
+    ))}
+    {events.length === 0 && <li><a href={withBase(coffeeMeetup.href)}><span>{coffeeMeetup.label}</span></a></li>}
+  </ul>
+</CoverFrame>

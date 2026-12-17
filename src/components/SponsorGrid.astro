@@ -4,8 +4,19 @@ import Photo from './Photo.astro';
 
 interface Props {
   /** A logo is an imported image on the site, or a plain address in the editor's preview. */
+  heading?: string;
+  headingId?: string;
+  logosOnly?: boolean;
   sponsors: { name: string; logo?: ImageMetadata | string; edited?: boolean }[];
 }
-const { sponsors } = Astro.props;
+const { sponsors, heading = 'EmpowHER sponsors and partners', headingId, logosOnly } = Astro.props;
 ---
-<h2>EmpowHER sponsors and partners</h2><ul class="sponsor-grid">{sponsors.map(({ name, logo, edited }) => <li data-edited={edited || undefined}><Photo src={logo} alt={name} /><span>{name}</span></li>)}</ul>
+<h2 id={headingId}>{heading}</h2>
+<ul class="sponsor-grid">
+  {sponsors.map(({ name, logo, edited }) => (
+    <li data-edited={edited || undefined}>
+      <Photo src={logo} alt={name} {...(logosOnly ? { widths: [80, 160], sizes: '(max-width: 800px) 22vw, 130px' } : {})} />
+      {(!logosOnly || !logo) && <span>{name}</span>}
+    </li>
+  ))}
+</ul>

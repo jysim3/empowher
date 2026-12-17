@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_644a80431b404cbdb0b40fb0fee0d199~mv2.jpg"
 imageAlt: "EmpowHer Women Health and Wellness Workshop"
 image: "../../assets/events/empowher-women-health-and-wellness-workshop.jpg"
+gallery: "womens-health-wellness-day"
 ---
 
 **Join Us for a Free Women's Health and Wellness Event!**

@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_529d5192c26245e58ed52122c693d795~mv2.jpg"
 imageAlt: "Hong Kong R U OK OK? Youth Mental Health Day! 你OK嗎？青少年心靈健康"
 image: "../../assets/events/hong-kong-ruok-youth-mental-health.jpg"
+gallery: "r-u-ok-day-hong-kong"
 ---
 
 **Join Us for Hong Kong R U OK OK? Youth Mental Health Day! 你OK嗎？青少年心靈健康**

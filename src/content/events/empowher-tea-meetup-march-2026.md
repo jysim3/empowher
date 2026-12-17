@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_bbaf013626be4d109ae8213268aed521~mv2.png"
 imageAlt: "EmpowHER Tea Meetup March 2026"
 image: "../../assets/events/empowher-tea-meetup-march-2026.jpg"
+gallery: "coffee-meetup"
 ---
 
 ### Women's Tea Meetup: A Warm Invitation!

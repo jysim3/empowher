@@ -22,7 +22,7 @@ typography:
   scale: { base: 18, ratio: 1.25 }
   masthead:
     fontFamily: Fraunces
-    fontSize: min(19.5vw, 330px)          # "EmpowHER" or the event date across the cover
+    fontSize: min(19.5vw, 330px)          # "EmpowHER" or the event date across the cover; 19vw below 360px
     fontWeight: "500"
     lineHeight: "0.95"
     letterSpacing: -0.045em
@@ -110,7 +110,7 @@ only the home page and event pages have one.
 and half on the photo; (2) big serif date numerals with a pink Oswald label; (3) full-width
 colour bands (pink, blush, ink) that change the room between sections; (4) the 2px pink
 underline under text links. On event pages, time, place and what's included are drawn
-as a clock showing the start time, a map pin and a cup.
+as a clock showing the start time, a map pin and a ticket.
 
 ## Colors
 
@@ -125,7 +125,10 @@ as a clock showing the start time, a map pin and a cup.
 - **On-ink accent** `#ff8cc6` (8.57:1 on ink): the footer wordmark's "HER" only.
 - **Cover scrim**: `#1b1217` fading from 0% to 75% then 96% down the photo. White text
   sits only where the scrim is at least 75%: white on 75% ink over a white photo is
-  8.21:1 (60% would be 4.79:1, too close).
+  8.21:1 (60% would be 4.79:1, too close for body text). The masthead is the exception:
+  at 100px and more it is large text (3:1 minimum), so it sits on a lighter band of 60%
+  ink (4.79:1 over a white photo) held to the bottom of its overlap with the photo, then
+  fading out.
 - **Line** `#d9cfd3` between rows. Contrast is computed, not eyeballed: a new text
   colour gets its WCAG ratio against every surface it sits on before it enters this list.
 
@@ -163,11 +166,14 @@ Content is one column up to 1240px with a 40px side gutter (20px on phones). Sec
   right. An event without a date shows "Date TBC" as its masthead.
 - **Event facts**: a row of three under the cover (stacked on phones), each a 68px line
   drawing in primary with a Fraunces title and a small muted line: a clock whose hands
-  show the start time, a map pin with the venue and address, a cup with the price or
-  what's included when the event says so.
+  show the start time, a map pin with the venue and address, and a ticket with the
+  booking state (open, sold out, closed, cancelled, ended). Events have no price field,
+  so price and inclusions stay in the event's own text. The cover carries "Register"
+  only when booking is open; the ticket is the one place the state is written.
 - **Date rows** (home "What's on", "More to come", the events list): an ink rule opens the
   list, 1px lines between rows; each row is a 58px date numeral with a pink month · day
-  label, a 26px title with a small muted line, and a "Register" or arrow link.
+  label, a 26px title with a small muted line (time and place, then the event's
+  summary), and a "Register" or arrow link.
 - **EmpowHER Women** on the blush band: one large portrait spanning two rows with its
   name on a scrim, and four smaller ones with name and role below. Phones: the large one
   full width, then two by two.
@@ -200,6 +206,10 @@ Content is one column up to 1240px with a 40px side gutter (20px on phones). Sec
 
 - `src/assets/`: EmpowHER's own photos, from the current site and its galleries. Covers and
   strips use the largest original available, since they run full width.
+- Each gallery's hand-picked cover and "What to expect" photos live in
+  `src/data/gallery-picks.ts`, matched by Wix address; the larger cover files are in
+  `src/assets/covers/`. Neither is touched by the Wix importer, so re-importing a gallery
+  keeps the picks.
 - The logo is only available as a CMYK JPEG in a circle; until a clean SVG exists the
   wordmark is set in type.
 
