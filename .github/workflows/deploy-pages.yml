@@ -35,6 +35,13 @@ jobs:
         run: npm ci
       - name: Configure Pages
         uses: actions/configure-pages@v6
+      # Files uploaded on the editing screen get their size, page count and cover here.
+      # Best effort: a file it cannot read keeps the placeholder cover rather than stopping the deploy.
+      - name: Resource covers and file details
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          python3 scripts/build-resources.py
       - name: Check site
         run: npm run check
       - name: Event timing tests

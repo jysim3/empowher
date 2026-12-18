@@ -10,3 +10,6 @@ __pycache__/
 public/admin/
 tina/__generated__/
 .layout-check/
+
+# Made fresh by scripts/build-resources.py on every deploy
+src/assets/resources/generated/

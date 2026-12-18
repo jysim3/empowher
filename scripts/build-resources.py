@@ -13,8 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "src" / "content" / "resources"
 DOWNLOADS = ROOT / "public"
-COVERS = ROOT / "src" / "assets" / "resources"
-MANAGED_KEYS = ("fileType", "fileSize", "pages", "cover", "coverAlt")
+# Kept apart from covers uploaded on the editing screen (src/assets/resources) so names never clash.
+COVERS = ROOT / "src" / "assets" / "resources" / "generated"
+GENERATED = "../../assets/resources/generated/"
+MANAGED_KEYS = ("fileType", "fileSize", "pages", "cover")
 
 
 def split_document(path: Path) -> tuple[list[str], str]:
@@ -71,6 +73,12 @@ def pdf_pages(path: Path) -> int | None:
     return max(counts, default=0) or None
 
 
+def hosted_file(lines: list[str]) -> str | None:
+    """The editing screen saves uploads as /downloads/<name>; hand-written entries omit the slash."""
+    value = scalar(lines, "file")
+    return value.removeprefix("/") if value else value
+
+
 def render_cover(source: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     stem = destination.with_suffix("")
@@ -85,7 +93,7 @@ def render_cover(source: Path, destination: Path) -> None:
 
 
 def expected_metadata(path: Path, lines: list[str]) -> tuple[dict[str, str | int], Path | None]:
-    relative_file = scalar(lines, "file")
+    relative_file = hosted_file(lines)
     if not relative_file:
         return {}, None
     if relative_file.startswith("/") or ".." in Path(relative_file).parts or not relative_file.startswith("downloads/"):
@@ -102,8 +110,7 @@ def expected_metadata(path: Path, lines: list[str]) -> tuple[dict[str, str | int
     cover_destination = None
     if suffix == "PDF" and not scalar(lines, "cover") and shutil.which("pdftoppm"):
         cover_destination = COVERS / f"{path.stem}.jpg"
-        metadata["cover"] = f"../../assets/resources/{path.stem}.jpg"
-        metadata["coverAlt"] = f"Cover of {scalar(lines, 'title') or path.stem}"
+        metadata["cover"] = f"{GENERATED}{path.stem}.jpg"
     return metadata, cover_destination
 
 
@@ -118,7 +125,7 @@ def process(path: Path, check: bool) -> list[str]:
     obsolete = [key for key in ("pages",) if key not in expected and scalar(lines, key)]
     stale += [f"obsolete {key}" for key in obsolete]
     existing_cover = scalar(lines, "cover")
-    if existing_cover and existing_cover.startswith("../../assets/resources/"):
+    if existing_cover and existing_cover.startswith(GENERATED):
         cover_path = (path.parent / existing_cover).resolve()
         if not cover_path.is_file():
             stale.append("cover file")
@@ -129,8 +136,15 @@ def process(path: Path, check: bool) -> list[str]:
     if check:
         return [f"{path.relative_to(ROOT)}: stale {', '.join(dict.fromkeys(stale))}"]
     if cover_destination:
-        source = DOWNLOADS / scalar(lines, "file")
-        render_cover(source, cover_destination)
+        source = DOWNLOADS / hosted_file(lines)
+        try:
+            render_cover(source, cover_destination)
+        except RuntimeError as error:
+            # A PDF that cannot be drawn (locked, damaged) keeps its download and shows the placeholder.
+            print(f"warning: {error}; showing the placeholder cover", file=sys.stderr)
+            expected.pop("cover", None)
+            if existing_cover and existing_cover.startswith(GENERATED):
+                obsolete.append("cover")
     for key, value in expected.items():
         lines = set_scalar(lines, key, value)
     lines = [line for line in lines if not any(line.startswith(f"{key}:") for key in obsolete)]

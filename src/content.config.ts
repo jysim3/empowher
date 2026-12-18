@@ -1,3 +1,5 @@
+// @ts-expect-error -- node:fs is supplied by the Node build runtime (no @types/node here)
+import { existsSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
@@ -156,14 +158,15 @@ const issues = defineCollection({
 const resources = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/resources" }),
   schema: ({ image }) =>
-    z
+    z.preprocess(withoutBlanks, z
       .object({
         title: z.string().min(1),
         type: z.enum(["Newsletter", "Magazine", "Guide", "Checklist", "Form", "Report"]),
         topics: z.array(z.enum(["Health and wellbeing", "Membership", "Events", "Business", "Community", "Volunteering"])).min(1),
         date: resourceDate.optional(),
         summary: z.string().min(1),
-        file: z.string().regex(/^downloads\/[A-Za-z0-9_-][A-Za-z0-9._/-]*$/).optional(),
+        // The editing screen saves uploads as /downloads/<name>.
+        file: z.string().regex(/^\/?downloads\/[A-Za-z0-9_-][A-Za-z0-9._/-]*$/).optional(),
         externalUrl: webUrl.optional(),
         externalLabel: z.enum(["Read online", "Visit"]).optional(),
         publisher: z.string().min(1).optional(),
@@ -175,17 +178,13 @@ const resources = defineCollection({
         order: z.number().int().optional(),
       })
       .strict()
-      .superRefine((resource, context) => {
-        if (Boolean(resource.file) === Boolean(resource.externalUrl)) {
-          context.addIssue({ code: "custom", message: "Set exactly one of file or externalUrl" });
-        }
-        if (Boolean(resource.externalUrl) !== Boolean(resource.externalLabel)) {
-          context.addIssue({ code: "custom", message: "externalLabel is required only for external resources" });
-        }
-        if (Boolean(resource.cover) !== Boolean(resource.coverAlt)) {
-          context.addIssue({ code: "custom", message: "cover and coverAlt must be provided together" });
-        }
-      }),
+      // A save from the editing screen must never stop the site publishing: an uploaded file wins
+      // over a link, a file moved or deleted there falls back to the link, and an item with
+      // neither is left off the page until it has one.
+      .transform((resource) => {
+        const file = resource.file && existsSync(`public/${resource.file.replace(/^\//, "")}`) ? resource.file : undefined;
+        return { ...resource, file, unfinished: !file && !resource.externalUrl };
+      })),
 });
 
 const pages = defineCollection({
