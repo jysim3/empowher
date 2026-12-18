@@ -23,6 +23,21 @@ media:
     rename: safe
     maxsize: 10MB
 
+  - name: resource-files
+    label: Resource files
+    input: public/downloads
+    output: /downloads
+    extensions: [pdf, doc, docx, xls, xlsx, ppt, pptx, jpg, jpeg, png]
+    rename: safe
+    maxsize: 20MB
+  - name: resource-covers
+    label: Resource covers
+    input: src/assets/resources
+    output: ../../assets/resources
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+
 content:
   - name: events
     label: Events
@@ -135,6 +150,55 @@ content:
         path: src/data/magazine.json
         fields:
           - { name: comingSoon, label: Coming soon line, description: Shown under the issues. Leave empty to hide it., type: string }
+
+  - name: resources
+    label: Resources
+    type: collection
+    path: src/content/resources
+    filename: "{primary}.md"
+    operations: { rename: false }
+    view:
+      fields: [cover, title, type, date]
+      primary: title
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, description: "For example: Newsletter, March 2027", type: string, required: true }
+      - name: type
+        label: Type
+        type: select
+        required: true
+        default: Newsletter
+        options: { values: [Newsletter, Magazine, Guide, Checklist, Form, Report] }
+      - name: topics
+        label: Topics
+        type: select
+        required: true
+        options: { multiple: true, values: [Health and wellbeing, Membership, Events, Business, Community, Volunteering] }
+      - { name: date, label: Date, description: Leave empty if it has no date., type: date, default: "" }
+      - { name: summary, label: Short description, description: One or two sentences shown in the list., type: text, required: true }
+      - name: file
+        label: File to download
+        description: Upload a PDF or document. A PDF gets its cover picture, size and page count by itself. Leave empty if you paste a link below.
+        type: file
+        options: { media: resource-files }
+      - name: externalUrl
+        label: Or a link
+        description: For something kept on another site, starting with https://. Used only when there is no file.
+        type: string
+        pattern: { regex: '^(https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([/?#]\S*)?)?$', message: "Paste the full link, starting with https://" }
+      - name: externalLabel
+        label: Link button
+        type: select
+        default: Visit
+        options:
+          values:
+            - { value: Visit, label: Visit }
+            - { value: Read online, label: Read online }
+      - { name: publisher, label: Published by, description: Fill in only when another organisation made it., type: string }
+      - { name: cover, label: Cover picture, description: Optional. A PDF without one gets its first page., type: image, options: { media: resource-covers } }
+      - { name: coverAlt, label: Cover description, description: Read aloud to people who cannot see the picture. Leave empty for "Cover of" and the title., type: string }
+      - { name: order, label: Position among undated items, description: 1 is shown first., type: number, options: { step: 1 } }
 
 settings:
   content:

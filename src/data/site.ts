@@ -5,6 +5,7 @@ export const siteSettings = {
     { label: 'Programmes', href: '/programs' },
     { label: 'EmpowHER Women', href: '/women' },
     { label: 'Magazine', href: '/magazine' },
+    { label: 'Resources', href: '/resources' },
     { label: 'Shop', href: 'https://www.empowhersydney.com/category/all-products' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Membership', href: '/membership' },

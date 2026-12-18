@@ -12,7 +12,7 @@ import '../styles/global.css';
 const types = ['Newsletter', 'Magazine', 'Guide', 'Checklist', 'Form', 'Report'];
 const topics = ['Health and wellbeing', 'Membership', 'Events', 'Business', 'Community', 'Volunteering'];
 const dateValue = (value?: string) => value ? value.replaceAll('-', '') : '';
-const resources = (await getCollection('resources')).sort((a, b) => {
+const resources = (await getCollection('resources', ({ data }) => !data.unfinished)).sort((a, b) => {
   const dated = dateValue(b.data.date).localeCompare(dateValue(a.data.date));
   if (dated) return dated;
   const ordered = (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER);
