@@ -1,44 +1,19 @@
 {
   "hero": {
-    "eyebrow": "A women's network · Sydney Inc.",
     "headline": "Empowering women.",
     "headlineEmphasis": "Building futures.",
     "lede": "At EmpowHER, we create a safe and supportive space where women can connect, grow, and achieve their dreams together. Join us and be part of a movement that's changing the world, one woman at a time."
   },
-  "highlights": [
-    {
-      "title": "Event highlight",
-      "text": "Empowering Wellness Expo, a free day for the whole family",
-      "href": "/programs/wellness-expo"
-    },
-    {
-      "title": "Coffee meetup",
-      "text": "Last Saturday every month, women only",
-      "href": "/programs/coffee-meetup"
-    },
-    {
-      "title": "Membership",
-      "text": "Bronze, Silver and Gold from $20 a year",
-      "href": "/membership"
-    }
-  ],
   "cover": {
-    "photo": "../../assets/sharon.jpg",
-    "alt": "Portrait of Sharon Zhang standing with her arms crossed and smiling",
-    "tag": "Women supporting women",
-    "pill": "Rise. Lead. Shine.",
-    "line": "EmpowHER Women",
-    "credit": "Sharon Zhang, Vice Chairwoman"
+    "photo": "../../assets/home-cover.jpg",
+    "alt": "Two women hugging at an EmpowHER Dress 4 Success event while a third smiles beside them"
   },
   "events": {
     "photo": "../../assets/coffee.jpg",
-    "alt": "A large group of women waving at an EmpowHER coffee meetup",
-    "caption": "Coffee Meetup at Cafe Botanica, Rhodes. Last Saturday every month."
+    "alt": "A large group of women waving at an EmpowHER coffee meetup"
   },
-  "womenLine": "For every woman, every dream, every stage of life",
   "magazineText": "Holistic wellness, career and small business strategies, community highlights and inspirational features. The digital edition is completely free.",
   "membershipHeading": "Join the growing community",
-  "membershipLine": "Membership, yearly",
   "quote": {
     "text": "“Behind every great woman... is another great woman.”",
     "attribution": "Kate Hodges"

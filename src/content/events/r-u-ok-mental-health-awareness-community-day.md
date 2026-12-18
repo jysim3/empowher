@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_53e27b2bd67c48a8987e9965514d9c36~mv2.png"
 imageAlt: "R U OK? Mental Health Awareness Community Day!"
 image: "../../assets/events/r-u-ok-mental-health-awareness-community-day.jpg"
+gallery: "r-u-ok-day-sydney"
 ---
 
 **FREE EVENT: R U OK? Mental Health Awareness Community Celebration!**

@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_c910aaea835b4a0696a7d6afdb433b61~mv2.jpg"
 imageAlt: "Ask R U Ok? It's Okay to Not Be Okay! Family Day!"
 image: "../../assets/events/ask-r-u-ok-its-okay-to-not-be-okay-family-day.jpg"
+gallery: "r-u-ok-day-sydney"
 ---
 
 **FREE EVENT: R U OK? Mental Health Awareness Community Celebration!**

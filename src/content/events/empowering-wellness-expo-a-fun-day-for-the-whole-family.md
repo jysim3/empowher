@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_5d58544ddf7a442dbd11e1ece5422a1a~mv2.jpg"
 imageAlt: "Empowering Wellness Expo: A Fun Day for the Whole Family!"
 image: "../../assets/events/empowering-wellness-expo-a-fun-day-for-the-whole-family.jpg"
+gallery: "wellness-expo"
 ---
 
 ### A Fun, Uplifting Day for the Whole Family!

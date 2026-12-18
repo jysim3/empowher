@@ -1,12 +1,11 @@
 ---
 import { getEntry } from 'astro:content';
 import Layout from '../components/Layout.astro';
-import '@fontsource-variable/fraunces/wght-italic.css';
 import HomeView from '../components/HomeView.astro';
 
 const home = await getEntry('home', 'home');
 if (!home) throw new Error('Missing home content');
 ---
-<Layout title="EmpowHER Sydney · Women supporting women" description="EmpowHER Sydney is a safe and supportive women's network where women connect, grow and achieve their dreams together.">
+<Layout primaryJoin={false} title="EmpowHER Sydney · Women supporting women" description="EmpowHER Sydney is a safe and supportive women's network where women connect, grow and achieve their dreams together.">
   <HomeView data={home.data} />
 </Layout>

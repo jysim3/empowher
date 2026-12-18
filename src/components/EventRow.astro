@@ -3,22 +3,24 @@ import type { CollectionEntry } from 'astro:content';
 import { eventTimeZone } from '../lib/event-time';
 import { withBase } from '../lib/url';
 
-interface Props {
-  event: CollectionEntry<'events'>;
-}
+interface Props { event: CollectionEntry<'events'>; }
 
 const { event } = Astro.props;
 const { data, id } = event;
 const timeZone = eventTimeZone(data.locality);
 const dateParts = data.start
   ? new Intl.DateTimeFormat('en-AU', {
-      day: '2-digit',
+      day: 'numeric',
       month: 'short',
       weekday: 'short',
       timeZone,
     }).formatToParts(data.start)
   : [];
 const value = (type: Intl.DateTimeFormatPartTypes) => dateParts.find((part) => part.type === type)?.value ?? '';
+const time = data.start && new Intl.DateTimeFormat('en-AU', {
+  hour: 'numeric', minute: '2-digit', timeZone,
+}).format(data.start);
+const place = [data.venue, data.locality].filter(Boolean).join(', ');
 const slug = id.replace(/\.md$/, '');
 ---
 
@@ -35,7 +37,8 @@ const slug = id.replace(/\.md$/, '');
     <span class="event-copy">
       {data.status === 'cancelled' && <small class="label event-status">Cancelled</small>}
       <strong>{data.title}</strong>
-      <span>{data.venue}, {data.locality}. {data.summary}</span>
+      <span>{[time, place].filter(Boolean).join(' · ')}</span>
+      {data.summary && <span>{data.summary}</span>}
     </span>
     <span class="arrow" aria-hidden="true">→</span>
   </a>

@@ -1,10 +1,9 @@
 ---
 import { withBase } from '../lib/url';
 ---
-<footer class="site-footer">
+<footer class="band-ink">
+  <div class="container site-footer">
   <a class="wordmark" href={withBase('/')}>Empow<i>HER</i></a>
-  <p>EmpowHER Sydney Inc. · Women supporting women</p>
-  <p>© 2026 EmpowHER Sydney Inc.</p>
   <nav class="footer-links" aria-label="Organisation information">
     <a href={withBase('/programs')}>Programmes</a>
     <a href={withBase('/gallery')}>Gallery</a>
@@ -15,5 +14,8 @@ import { withBase } from '../lib/url';
     <a href={withBase('/hotline')}>Help hotline</a>
     <a href={withBase('/womens-health')}>Women's health</a>
     <a href={withBase('/get-involved')}>Get involved</a>
+    <a href={withBase('/contact')}>Contact</a>
   </nav>
+  <p>© 2026 EmpowHER Sydney Inc.</p>
+  </div>
 </footer>

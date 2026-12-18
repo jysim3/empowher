@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_3e7aedfb92d7455bbb9c6195d8da7cdb~mv2.jpg"
 imageAlt: "EmpowHer Coffee MEETUP - Last one 2024"
 image: "../../assets/events/empowher-coffee-meetup-last-one-2024.jpg"
+gallery: "coffee-meetup"
 ---
 
 **Join Us for a Empowher Women’s Coffee Meetup!**

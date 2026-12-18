@@ -1,8 +1,9 @@
 ---
-import '@fontsource-variable/fraunces';
 import '@fontsource-variable/source-sans-3';
 import '@fontsource/oswald/500.css';
-import { Image } from 'astro:assets';
+import Photo from '../../components/Photo.astro';
+import { galleryPicks } from '../../data/gallery-picks';
+import { siteSettings } from '../../data/site';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import EventArticle from '../../components/EventArticle.astro';
 import Footer from '../../components/Footer.astro';
@@ -12,7 +13,24 @@ import '../../styles/tokens.css';
 import '../../styles/global.css';
 
 export async function getStaticPaths() {
-  const events = await getCollection('events');
+  const [events, galleries] = await Promise.all([getCollection('events'), getCollection('galleries')]);
+  const galleryIds = new Set(galleries.map(({ id }) => id));
+  if (!galleryIds.has(siteSettings.defaultEventGallery)) {
+    throw new Error(`Default event gallery "${siteSettings.defaultEventGallery}" does not exist.`);
+  }
+  // A re-imported gallery can change its photo addresses; stop rather than drop a hand-picked photo.
+  for (const [galleryId, { expect }] of Object.entries(galleryPicks)) {
+    const gallery = galleries.find(({ id }) => id === galleryId);
+    if (!gallery) throw new Error(`src/data/gallery-picks.ts names gallery "${galleryId}", which does not exist.`);
+    const sources = new Set(gallery.data.photos.map(({ sourceImage }) => sourceImage));
+    const missing = expect.filter(({ source }) => !sources.has(source));
+    if (missing.length) throw new Error(`Gallery "${galleryId}" no longer has these picked photos (update src/data/gallery-picks.ts): ${missing.map(({ source }) => source).join(', ')}`);
+  }
+  for (const { id, data } of events) {
+    if (data.gallery && !galleryIds.has(data.gallery)) {
+      throw new Error(`Event "${id}" references unknown gallery "${data.gallery}". Choose an existing gallery ID in "Photos from".`);
+    }
+  }
   return events.map((event) => ({ params: { slug: event.id.replace(/\.md$/, '') }, props: { event } }));
 }
 
@@ -34,8 +52,8 @@ const { Content } = await render(event);
     <Header primaryJoin={false} />
     <main>
       <article>
-        <EventArticle data={data} hasImage={Boolean(data.image)}>
-          <Fragment slot="image">{data.image && <Image class="event-detail-image" src={data.image} alt={('imageAlt' in data && typeof data.imageAlt === 'string') ? data.imageAlt : ''} widths={[640, 960, 1280]} sizes="(max-width: 899px) 100vw, 65vw" />}</Fragment>
+        <EventArticle eventId={event.id} data={data} hasImage={Boolean(data.image)}>
+          <Fragment slot="image">{data.image && <Photo class="event-detail-image" src={data.image} alt={data.imageAlt ?? data.title} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 50vw" />}</Fragment>
           <Content />
         </EventArticle>
       </article>

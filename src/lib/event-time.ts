@@ -17,3 +17,4 @@ export function localTimeToDate(local: string, timeZone: EventTimeZone): Date {
   // The second pass corrects times close to a daylight-saving change.
   return new Date(wall - offsetAt(wall - offsetAt(wall)));
 }
+

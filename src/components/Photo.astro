@@ -5,10 +5,11 @@ interface Props {
   src?: ImageMetadata | string;
   alt: string;
   class?: string;
+  fetchpriority?: 'high';
   loading?: 'eager' | 'lazy';
   widths?: number[];
   sizes?: string;
 }
-const { src, ...attrs } = Astro.props;
+const { src, loading = 'lazy', ...attrs } = Astro.props;
 ---
-{typeof src === 'string' ? <img class={attrs.class} src={src} alt={attrs.alt} /> : src && <Image src={src} {...attrs} />}
+{typeof src === 'string' ? <img src={src} alt={attrs.alt} class={attrs.class} loading={loading} fetchpriority={attrs.fetchpriority} /> : src && <Image src={src} loading={loading} {...attrs} />}

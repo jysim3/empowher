@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_59533c75d7e4458e81fb4efd7b57f15d~mv2.jpg"
 imageAlt: "EmpowHER Women - Dress 4 Success Event"
 image: "../../assets/events/empowher-women-dress-4-success-event.jpg"
+gallery: "dress-4-success"
 ---
 
 EMPOWHER DRESS 4 SUCCESS

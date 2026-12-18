@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_09a73e0d6fef432cb336046812e349ea~mv2.jpg"
 imageAlt: "EmpowHer Coffee MEETUP"
 image: "../../assets/events/empowher-coffee-meetup.jpg"
+gallery: "coffee-meetup"
 ---
 
 The EmpowHER Network is organising a coffee morning at Café Botanica, Rhodes.

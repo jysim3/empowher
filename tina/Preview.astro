@@ -32,7 +32,7 @@ const index = posts.findIndex(post => post.id === slug);
 const published = new Date(item?.published);
 ---
 {collection === 'home' ? (
-  <HomeView data={{ ...item, hero: item.hero ?? {}, quote: item.quote ?? {}, highlights: list(item.highlights),
+  <HomeView data={{ ...item, hero: item.hero ?? {}, quote: item.quote ?? {},
     cover: withPhoto(item.cover), events: withPhoto(item.events) }} />
 ) : collection === 'members' ? (
   <MemberView data={{ ...item, portrait: photoUrl(item.portrait), banner: photoUrl(item.banner), links: list(item.links) }}>

@@ -43,7 +43,9 @@ const resourceDate = z.preprocess(
 );
 
 const events = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
+  // SITE_FIXTURES=1 swaps in fixed test events (open, sold out, happening now, past) for scripts/check-layout.mjs.
+  // @ts-expect-error -- process is supplied by the Node build runtime
+  loader: glob({ pattern: "**/*.md", base: process.env.SITE_FIXTURES ? "./scripts/fixtures/events" : "./src/content/events" }),
   schema: ({ image }) =>
     z.preprocess(withoutBlanks, z
       .object({
@@ -56,6 +58,7 @@ const events = defineCollection({
         summary: z.string().min(1).optional(),
         hidden: z.boolean().optional(),
         registrationUrl: webUrl.optional(),
+        gallery: z.string().min(1).optional(),
         image: image().optional(),
         sourceImage: webUrl.optional(),
         imageAlt: z.string().min(1).optional(),
@@ -80,14 +83,11 @@ const text = z.string().min(1);
 const home = defineCollection({
   loader: glob({ pattern: "home.json", base: "./src/content/home" }),
   schema: ({ image }) => z.preprocess(withoutBlanks, z.strictObject({
-    hero: z.strictObject({ eyebrow: text, headline: text, headlineEmphasis: text, lede: text }),
-    highlights: z.array(z.strictObject({ title: text, text, href: text })).length(3),
-    cover: z.strictObject({ photo: image(), alt: text, tag: text, pill: text, line: text, credit: text }),
-    events: z.strictObject({ photo: image(), alt: text, caption: text }),
-    womenLine: text,
+    hero: z.strictObject({ headline: text, headlineEmphasis: text, lede: text }),
+    cover: z.strictObject({ photo: image(), alt: text }),
+    events: z.strictObject({ photo: image(), alt: text }),
     magazineText: text,
     membershipHeading: text,
-    membershipLine: text,
     quote: z.strictObject({ text, attribution: text }),
   })),
 });

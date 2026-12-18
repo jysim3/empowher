@@ -26,7 +26,7 @@ This file holds rules coding agents must see without digging. Keep procedures in
 
 ## Finish every workflow with tests
 
-Run the coverage required below, then `PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH npm run validate`. Validation checks Astro, builds the site, and checks every built root-relative link and asset. No unit-test runner exists yet.
+Run the coverage required below, then `PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH npm run validate`. Validation checks Astro, runs the event timing tests (`npm run test`, Node's built-in runner), runs the layout check (`scripts/check-layout.mjs`: a build into `.layout-check/site` of the fixed test events in `scripts/fixtures/events` (open with Register, sold out, happening now, past) at a pinned date, seven pages at 1440, 1280, 801, 390 and 320 px with and without web fonts (the no-font pass forces the scaled "Label Fallback" face), failing on sideways scroll, broken images, a masthead off screen or a wrapped header label; screenshots in `.layout-check/`), builds the site, and checks every built root-relative link and asset. Every rule about where an event stands in time lives in `src/lib/event-state.ts`; a new timing bug gets a case in `scripts/event-state.test.mjs`.
 
 | Surface | Change type | Required coverage | Command |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Publish pages and screenshot reports with `~/Documents/reports/publish-page.sh e
 
 ## Project overview
 
-This is one public, user-facing Astro 7 static site using strict TypeScript, loader content collections and plain Astro components/CSS. Wix handles transactions. Every push to `main` deploys the noindex preview as a GitHub Pages project site at `https://jysim3.github.io/empowher/`; root-local builds remain supported.
+This is one public, user-facing Astro 7 static site using strict TypeScript, loader content collections and plain Astro components/CSS. Wix handles transactions. Every push to `main`, and an hourly schedule, deploys the noindex preview as a GitHub Pages project site at `https://jysim3.github.io/empowher/`; root-local builds remain supported.
 
 ## Commands
 

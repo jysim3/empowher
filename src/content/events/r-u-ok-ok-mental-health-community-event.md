@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_708b96af085f4e678c1b2bec0785698d~mv2.jpg"
 imageAlt: "R U OK OK? Mental Health Community Event"
 image: "../../assets/events/r-u-ok-ok-mental-health-community-event.jpg"
+gallery: "r-u-ok-day-hong-kong"
 ---
 
 **Join Us for R U OK? Community Mental Health Day!**

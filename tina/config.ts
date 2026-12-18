@@ -1,3 +1,4 @@
+import { eventGalleryOptions } from '../src/data/site';
 import { defineConfig } from 'tinacms';
 import { needed, link, photo, keep, order, positive, slugify, hidden } from './fields';
 import { home, pages, directories } from './collections';
@@ -35,6 +36,11 @@ export default defineConfig({
           { name: 'address', label: 'Full address', type: 'string', ui: { validate: needed } },
           { name: 'summary', label: 'Short summary', type: 'string', ui: { component: 'textarea', validate: needed } },
           { name: 'registrationUrl', label: 'Registration link', type: 'string', ui: { validate: link } },
+          {
+            name: 'gallery', label: 'Photos from', type: 'string',
+            description: 'Photos for the top of the page. Leave empty to use the Coffee Meetup photo.',
+            options: [{ value: '', label: 'Use the default photo' }, ...eventGalleryOptions],
+          },
           photo('image', 'Photo or poster', 'events'),
           { name: 'imageAlt', label: 'Photo description', type: 'string', description: 'Read aloud to people who cannot see the photo.' },
           keep('sourceImage'),

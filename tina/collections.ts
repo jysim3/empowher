@@ -99,19 +99,13 @@ const homePhoto = [photo('photo', 'Photo', '', required), text('alt', 'Photo des
 const pageLists = { name: 'lists', label: 'Lists', type: 'string', ui: { component: 'page-lists' } };
 export const home = collection('home', 'Home', [
   group('hero', 'Welcome', [
-    text('eyebrow', 'Small heading'), text('headline', 'Headline'),
+    text('headline', 'Headline'),
     text('headlineEmphasis', 'Headline in italics'), paragraph('lede', 'Introduction'),
   ]),
-  rows('highlights', 'Highlights', 'title', [
-    text('title', 'Heading'), text('text', 'Text'), destination,
-  ], items => items?.length === 3 ? undefined : 'Keep three highlights'),
-  group('cover', 'Cover', [
-    ...homePhoto, text('tag', 'Top line'), text('pill', 'Badge'), text('line', 'Heading'), text('credit', 'Credit'),
-  ]),
-  group('events', 'Events', [...homePhoto, text('caption', 'Caption')]),
-  text('womenLine', 'Small heading beside EmpowHER Women'),
+  group('cover', 'Cover', homePhoto),
+  group('events', 'Events', homePhoto),
   paragraph('magazineText', 'Magazine introduction'),
-  text('membershipHeading', 'Membership heading'), text('membershipLine', 'Small membership heading'),
+  text('membershipHeading', 'Membership heading'),
   group('quote', 'Quote', [paragraph('text', 'Quote'), text('attribution', 'Quoted person')]),
   pageLists,
 ], 'json');

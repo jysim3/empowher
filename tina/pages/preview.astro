@@ -18,7 +18,7 @@ export const prerender = false;
 const { collection = '', slug = '' } = Astro.params;
 const preview = await getPreview(collection, slug);
 if (!preview) return new Response('Not found', { status: 404 });
-const primaryJoin = !['members', 'posts', 'plans', 'magazine'].includes(collection)
+const primaryJoin = !['home', 'members', 'posts', 'plans', 'magazine'].includes(collection)
   && (collection !== 'pages' || primaryJoinFor(slug));
 ---
 <!doctype html>

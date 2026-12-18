@@ -66,6 +66,21 @@ content:
         type: string
         required: true
         pattern: { regex: '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+([/?#]\S*)?$', message: "Paste the full link, starting with https://" }
+      - name: gallery
+        label: Photos from
+        description: Photos for the top of the page. Leave empty to use the Coffee Meetup photo.
+        type: select
+        options:
+          values:
+            - { value: coffee-meetup, label: "Coffee Meetup" }
+            - { value: dress-4-success, label: "Dress 4 Success" }
+            - { value: wellness-expo, label: "Empowering Wellness Expo" }
+            - { value: r-u-ok-day-sydney, label: "R U OK? Day Sydney" }
+            - { value: r-u-ok-day-hong-kong, label: "R U OK? Day Hong Kong" }
+            - { value: small-business-showcase, label: "Small Business Showcase" }
+            - { value: womens-health-wellness-day, label: "Women's Health and Wellness Day" }
+            - { value: biggest-morning-tea, label: "Biggest Morning Tea" }
+            - { value: april-2024-event, label: "April 2024 Event" }
       - { name: image, label: Photo or poster, type: image, options: { media: event-photos } }
       - { name: imageAlt, label: Photo description, description: Read aloud to people who cannot see the photo., type: string }
       - { name: body, label: Full description, type: rich-text, options: { media: false } }

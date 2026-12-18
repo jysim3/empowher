@@ -11,6 +11,7 @@ status: "closed"
 sourceImage: "https://static.wixstatic.com/media/b14d62_d88f7055445946d5bb8a443f185a38a6~mv2.png"
 imageAlt: "EmpowHER x PoresX Women Coffee Meetup"
 image: "../../assets/events/empowher-x-poresx-women-coffee-meetup.jpg"
+gallery: "coffee-meetup"
 ---
 
 Welcome to the **EmpowHER x PoresX Women Coffee Meetup**!
