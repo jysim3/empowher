@@ -13,7 +13,7 @@
     "validate": "astro check && npm run test && node scripts/check-layout.mjs && astro build && python3 scripts/check-links.py",
     "test": "node --test scripts/*.test.mjs",
     "check:layout": "node scripts/check-layout.mjs",
-    "validate:pages": "SITE_URL=https://jysim3.github.io BASE_PATH=/empowher astro build && python3 scripts/check-links.py --base /empowher",
+    "validate:pages": "SITE_URL=https://empowher.jysim3.com BASE_PATH=/ astro build && python3 scripts/check-links.py --base /",
     "reports:index": "python3 scripts/reports-index.py",
     "astro": "astro",
     "edit:trial": "tinacms dev -c \"astro dev --config astro.tina.config.mjs\""
