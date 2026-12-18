@@ -3,20 +3,23 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import EventRow from './EventRow.astro';
 import { siteSettings } from '../data/site';
-import { eventFinish, eventTimeZone } from '../lib/event-time';
+import { hasEnded, isOnNow } from '../lib/event-state';
+import { eventTimeZone } from '../lib/event-time';
+import { siteNow } from '../lib/now';
 import { visible } from '../lib/visible';
 import { withBase } from '../lib/url';
 
 interface Props { data: CollectionEntry<'pages'>['data']; }
 const { data } = Astro.props;
-const now = new Date();
+const now = siteNow();
 const allEvents = await getCollection('events', visible);
 const datedEvents = allEvents.filter((event) => event.data.start);
-const upcoming = datedEvents
-  .filter(({ data }) => eventFinish(data.start!, data.end) >= now)
-  .sort((a, b) => a.data.start!.valueOf() - b.data.start!.valueOf());
+const soonest = (a: (typeof datedEvents)[number], b: (typeof datedEvents)[number]) => a.data.start!.valueOf() - b.data.start!.valueOf();
+// Cancelled events stay under Upcoming (with their label) until their time is over, so people who booked see it.
+const upcoming = datedEvents.filter(({ data }) => !hasEnded(data, now) && !isOnNow(data, now)).sort(soonest);
+const onNow = datedEvents.filter(({ data }) => isOnNow(data, now)).sort(soonest);
 const past = datedEvents
-  .filter(({ data }) => eventFinish(data.start!, data.end) < now)
+  .filter(({ data }) => hasEnded(data, now))
   .sort((a, b) => b.data.start!.valueOf() - a.data.start!.valueOf());
 const undated = allEvents.filter((event) => !event.data.start);
 // The site rebuilds hourly, so an event moves to the archive within an hour of finishing.
@@ -31,6 +34,12 @@ const years = [...pastByYear].sort(([a], [b]) => b - a);
   <h1>{data.title}</h1>
   {data.lede && <p class="lede">{data.lede}</p>}
 </header>
+{onNow.length > 0 && (
+  <section class="section event-archive" aria-labelledby="on-now-title">
+    <h2 id="on-now-title">Happening now</h2>
+    <ul class="events">{onNow.map((event) => <EventRow event={event} />)}</ul>
+  </section>
+)}
 <section class="section event-archive" aria-labelledby="upcoming-title">
   <h2 id="upcoming-title">Upcoming</h2>
   <ul class="events">

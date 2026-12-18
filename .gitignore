@@ -9,3 +9,4 @@ __pycache__/
 # TinaCMS trial
 public/admin/
 tina/__generated__/
+.layout-check/

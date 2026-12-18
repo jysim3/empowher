@@ -43,7 +43,9 @@ const resourceDate = z.preprocess(
 );
 
 const events = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
+  // SITE_FIXTURES=1 swaps in fixed test events (open, sold out, happening now, past) for scripts/check-layout.mjs.
+  // @ts-expect-error -- process is supplied by the Node build runtime
+  loader: glob({ pattern: "**/*.md", base: process.env.SITE_FIXTURES ? "./scripts/fixtures/events" : "./src/content/events" }),
   schema: ({ image }) =>
     z.preprocess(withoutBlanks, z
       .object({

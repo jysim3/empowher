@@ -6,7 +6,9 @@ import Photo from './Photo.astro';
 import { galleryPicks } from '../data/gallery-picks';
 import { upcomingEvents } from './upcoming-events';
 import { siteSettings } from '../data/site';
-import { eventFinish, eventTimeZone } from '../lib/event-time';
+import { bookingHost, bookingState } from '../lib/event-state';
+import { eventTimeZone } from '../lib/event-time';
+import { siteNow } from '../lib/now';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -42,18 +44,8 @@ const clockParts = start ? new Intl.DateTimeFormat('en-AU', {
 const hour = Number(clockParts.find(({ type }) => type === 'hour')?.value);
 const minute = Number(clockParts.find(({ type }) => type === 'minute')?.value);
 
-const finish = start && eventFinish(start, end);
-const ended = Boolean(finish && finish < new Date());
-const isOpen = Boolean(start && start >= new Date() && !ended && (!data.status || data.status === 'scheduled'));
-// The editor preview redraws while a link is half typed, so an unreadable one is skipped.
-const bookingHost = (() => { try { return new URL(data.registrationUrl).hostname.replace(/^www\./, ''); } catch { return ''; } })();
-const state = data.status === 'cancelled' ? 'Cancelled'
-  : ended ? 'Ended'
-  : data.status === 'sold-out' ? 'Sold out'
-  : data.status === 'closed' || !start ? 'Registration closed'
-  : isOpen && bookingHost ? 'Open for registration'
-  : isOpen ? 'Registration link to come'
-  : 'Registration closed';
+const state = bookingState(data, siteNow());
+const host = bookingHost(data.registrationUrl);
 const canRegister = state === 'Open for registration';
 // The ticket's sign: a tick when booking is open, a cross when cancelled, a dash otherwise.
 const ticketSign = (label: string) => label === 'Open for registration' ? 'M16 34l6 6 11-12' : label === 'Cancelled' ? 'M17 27l14 14M31 27L17 41' : 'M16 34h16';
@@ -70,7 +62,7 @@ const ticketSign = (label: string) => label === 'Open for registration' ? 'M16 3
   {canRegister && (
     <div class="event-register">
       <a class="button" href={data.registrationUrl}>Register <span aria-hidden="true">↗</span></a>
-      <small>Booking on {bookingHost}</small>
+      <small>Booking on {host}</small>
     </div>
   )}
 </CoverFrame>

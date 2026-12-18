@@ -2,6 +2,7 @@
 import '@fontsource-variable/source-sans-3';
 import '@fontsource/oswald/500.css';
 import Photo from '../../components/Photo.astro';
+import { galleryPicks } from '../../data/gallery-picks';
 import { siteSettings } from '../../data/site';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import EventArticle from '../../components/EventArticle.astro';
@@ -16,6 +17,14 @@ export async function getStaticPaths() {
   const galleryIds = new Set(galleries.map(({ id }) => id));
   if (!galleryIds.has(siteSettings.defaultEventGallery)) {
     throw new Error(`Default event gallery "${siteSettings.defaultEventGallery}" does not exist.`);
+  }
+  // A re-imported gallery can change its photo addresses; stop rather than drop a hand-picked photo.
+  for (const [galleryId, { expect }] of Object.entries(galleryPicks)) {
+    const gallery = galleries.find(({ id }) => id === galleryId);
+    if (!gallery) throw new Error(`src/data/gallery-picks.ts names gallery "${galleryId}", which does not exist.`);
+    const sources = new Set(gallery.data.photos.map(({ sourceImage }) => sourceImage));
+    const missing = expect.filter(({ source }) => !sources.has(source));
+    if (missing.length) throw new Error(`Gallery "${galleryId}" no longer has these picked photos (update src/data/gallery-picks.ts): ${missing.map(({ source }) => source).join(', ')}`);
   }
   for (const { id, data } of events) {
     if (data.gallery && !galleryIds.has(data.gallery)) {

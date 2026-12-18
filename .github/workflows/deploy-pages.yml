@@ -37,6 +37,8 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Check site
         run: npm run check
+      - name: Event timing tests
+        run: npm run test
       - name: Build Pages site
         run: npm run build
         env:
