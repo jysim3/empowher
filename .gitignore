@@ -13,3 +13,6 @@ tina/__generated__/
 
 # Made fresh by scripts/build-resources.py on every deploy
 src/assets/resources/generated/
+
+card/.dev.vars
+card/.wrangler/

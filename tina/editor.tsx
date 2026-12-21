@@ -8,11 +8,12 @@ const LocalTime = wrapFieldsWithMeta(({ input }) => (
     style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '6px' }} />
 ));
 
-// Tina's "create" screen has no live preview. So it asks only for what names the item, saves it
-// hidden, and then opens it beside its preview, where the rest is filled in.
+// Tina's "create" screen asks for what names the item before opening its live preview.
+// Partners are published on creation, so their member deal is also needed.
 const asked = ['title', 'start', 'name', 'issueNumber', 'question'];
 const asksFor = (formId: string, field: string) =>
-  asked.includes(field) && !(field === 'title' && formId.includes('/speakers/')); // a speaker's job title
+  (field === 'deal' && formId.includes('/partners/')) ||
+  (asked.includes(field) && !(field === 'title' && formId.includes('/speakers/'))); // a speaker's job title
 
 // Tina's empty panel talks to developers; say what to do instead.
 const emptyPanel = `

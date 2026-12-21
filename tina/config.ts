@@ -64,6 +64,30 @@ export default defineConfig({
         ],
       },
       {
+        name: 'partners', label: 'Partners', path: 'src/content/partners', format: 'md',
+        ui: {
+          router: ({ document }) => `/preview/partners/${document._sys.filename}/`,
+          allowedActions: { createFolder: false, createNestedFolder: false },
+          filename: { readonly: true, slugify: (v) => slugify(v?.name) },
+        },
+        fields: [
+          { name: 'name', label: 'Partner name', type: 'string', isTitle: true, required: true },
+          { name: 'deal', label: 'Member deal', type: 'string', required: true, ui: {
+            validate: (value) => value?.trim() ? undefined : 'Write the deal, for example 10% off',
+          } },
+          { name: 'details', label: 'Deal details', type: 'string', ui: { component: 'textarea' } },
+          { name: 'locality', label: 'Location', type: 'string' },
+          photo('logo', 'Logo', 'org/partners'),
+          { name: 'link', label: 'Website link', type: 'string', ui: {
+            validate: (value) => value && (!/^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z][A-Za-z0-9-]*([\/?#]\S*)?$/.test(value) || !URL.canParse(value))
+              ? 'Paste the full link, starting with https://' : undefined,
+          } },
+          { ...order, required: false, ui: {
+            validate: (value) => value == null || value === '' ? undefined : order.ui.validate(value),
+          } },
+        ],
+      },
+      {
         name: 'issues', label: 'Magazine issues', path: 'src/content/issues', format: 'json',
         defaultItem: () => ({ hidden: true, title: 'EmpowHER Magazine cover' }),
         ui: {

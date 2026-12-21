@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "empowher-card",
+  "main": "src/routes.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  // Configure the Access application first, then enable the custom domain:
+  // "routes": [{ "pattern": "card.empowher.jysim3.com", "custom_domain": true }],
+  "kv_namespaces": [
+    { "binding": "CARDS", "id": "00000000000000000000000000000000" }
+  ],
+  "vars": {
+    "APPLE_PASS_TYPE_ID": "pass.com.jigsaur.empowher.member",
+    "APPLE_TEAM_ID": "5GU94MN6XZ",
+    "ACCESS_TEAM_DOMAIN": "replace-me.cloudflareaccess.com",
+    "ACCESS_AUD": "replace-me"
+  },
+  "rules": [{ "type": "Data", "globs": ["**/*.png"] }]
+}
