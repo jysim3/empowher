@@ -1,0 +1,103 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import Layout from '../components/Layout.astro';
+import Photo from '../components/Photo.astro';
+import { primaryJoinFor } from '../lib/pages';
+
+type Offer = Omit<CollectionEntry<'partners'>['data'], 'logo'> & {
+  logo?: ImageMetadata | string;
+  edited?: boolean;
+};
+
+interface Props { partners?: Offer[]; }
+const { partners } = Astro.props;
+const offers: Offer[] = partners ?? (await getCollection('partners')).map(({ data }) => data);
+offers.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name, 'en-AU'));
+const Frame = partners ? Fragment : Layout;
+---
+<Frame title="Partner offers · EmpowHER Sydney"
+  description="Find member offers at partner cafés and shops."
+  primaryJoin={primaryJoinFor('partners')}>
+  <section class="section page-intro stack" aria-labelledby="partners-title">
+    <h1 id="partners-title">Partner offers</h1>
+    {offers.length ? (
+      <>
+        <p class="lede">Silver and Gold Biz members: show your digital membership card at the counter to claim an offer.</p>
+        <ul class="partner-grid" role="list">
+          {offers.map(({ name, deal, details, locality, logo, link, edited }) => {
+            const Tile = link ? 'a' : 'div';
+            return (
+              <li data-edited={edited || undefined}>
+                <Tile class="partner-tile" href={link}>
+                  <article>
+                    <p class="partner-deal label band-pink">{deal}</p>
+                    <div class="partner-identity">
+                      {logo ? <Photo class="partner-logo" src={logo} alt={name} widths={[64, 128]} sizes="64px" /> :
+                        <span class="partner-initial label band-blush" aria-hidden="true">{Array.from(name.trim())[0]}</span>}
+                      <div>
+                        <h2 class:list={{ 'text-link': link }}>{name}</h2>
+                        {locality && <p class="partner-locality">{locality}</p>}
+                      </div>
+                    </div>
+                    {details && <p>{details}</p>}
+                  </article>
+                </Tile>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    ) : <p>Partner offers are on their way.</p>}
+  </section>
+</Frame>
+
+<style>
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-6);
+    inline-size: 100%;
+    margin-block-start: var(--space-4);
+  }
+  .partner-tile {
+    display: block;
+    block-size: 100%;
+    border-block-start: var(--rule-strong) solid var(--color-line-strong);
+    border-block-end: var(--rule) solid var(--color-line);
+    padding: var(--space-5) var(--space-4);
+  }
+  .partner-tile article { display: grid; gap: var(--space-4); }
+  .partner-deal {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-quote);
+  }
+  .partner-identity {
+    display: grid;
+    grid-template-columns: var(--space-16) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .partner-identity h2 {
+    display: inline;
+    padding: 0;
+    font-size: var(--font-size-title);
+    line-height: var(--line-title);
+    font-weight: var(--weight-semibold);
+  }
+  .partner-locality { color: var(--color-ink-muted); }
+  .partner-logo, .partner-initial {
+    inline-size: var(--space-16);
+    block-size: var(--space-16);
+    object-fit: contain;
+  }
+  .partner-initial {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-primary);
+    font-size: var(--font-size-title);
+  }
+  a.partner-tile:hover { background: var(--color-band); }
+</style>

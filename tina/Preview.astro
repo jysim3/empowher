@@ -7,6 +7,7 @@ import MemberView from '../src/components/MemberView.astro';
 import PageView from '../src/components/PageView.astro';
 import PostView from '../src/components/PostView.astro';
 import ProgramView from '../src/components/ProgramView.astro';
+import Partners from '../src/pages/partners.astro';
 import { photoUrl } from './photo';
 
 const { preview } = Astro.props;
@@ -31,7 +32,9 @@ const posts = collection === 'posts' ? await blogPosts() : [];
 const index = posts.findIndex(post => post.id === slug);
 const published = new Date(item?.published);
 ---
-{collection === 'home' ? (
+{slug === 'partners' && preview.partners ? (
+  <Partners partners={preview.partners} />
+) : collection === 'home' ? (
   <HomeView data={{ ...item, hero: item.hero ?? {}, quote: item.quote ?? {},
     cover: withPhoto(item.cover), events: withPhoto(item.events) }} />
 ) : collection === 'members' ? (

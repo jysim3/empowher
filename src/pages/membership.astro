@@ -1,4 +1,20 @@
 ---
-import PublicPage from '../components/PublicPage.astro';
+import Layout from '../components/Layout.astro';
+import MembershipView from '../components/MembershipView.astro';
+import { pageContent, primaryJoinFor } from '../lib/pages';
+import { withBase } from '../lib/url';
+
+const { data } = await pageContent('membership');
 ---
-<PublicPage slug="membership" />
+<Layout title={`${data.title} · EmpowHER Sydney`}
+  description="Compare EmpowHER Sydney's Bronze, Silver and Gold yearly membership plans."
+  primaryJoin={primaryJoinFor('membership')}>
+  <MembershipView data={data} />
+  <p class="section partner-offers">
+    <a class="text-link" href={withBase('/partners/')}>Member offers at partner cafés and shops</a>
+  </p>
+</Layout>
+
+<style>
+  .partner-offers { padding-block-start: 0; text-align: center; }
+</style>

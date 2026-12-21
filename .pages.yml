@@ -22,6 +22,13 @@ media:
     extensions: [jpg, jpeg, png, webp]
     rename: safe
     maxsize: 10MB
+  - name: partner-logos
+    label: Partner logos
+    input: src/assets/org/partners
+    output: ../../assets/org/partners
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
 
   - name: resource-files
     label: Resource files
@@ -114,6 +121,29 @@ content:
       - { name: name, label: Sponsor name, type: string, required: true }
       - { name: logo, label: Logo, type: image, options: { media: sponsor-logos } }
       - { name: order, label: Position on the page, description: 1 is shown first., type: number, required: true, options: { min: 1, step: 1 } }
+
+  - name: partners
+    label: Partners
+    type: collection
+    path: src/content/partners
+    filename: "{primary}.md"
+    operations: { rename: false }
+    view:
+      fields: [logo, name, deal, order]
+      primary: name
+      search: [name, deal, locality]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Partner name, type: string, required: true }
+      - { name: deal, label: Member deal, type: string, required: true }
+      - { name: details, label: Deal details, type: text }
+      - { name: locality, label: Location, type: string }
+      - { name: logo, label: Logo, type: image, options: { media: partner-logos } }
+      - name: link
+        label: Website link
+        type: string
+        pattern: { regex: '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z][A-Za-z0-9-]*([/?#]\S*)?$', message: "Paste the full link, starting with https://" }
+      - { name: order, label: Position on the page, description: 1 is shown first., type: number, options: { min: 1, step: 1 } }
 
   - name: magazine
     label: Magazine

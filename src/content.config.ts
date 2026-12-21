@@ -256,6 +256,22 @@ const sponsors = defineCollection({
       .strict()),
 });
 
+const partners = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/partners" }),
+  schema: ({ image }) =>
+    z.preprocess(withoutBlanks, z
+      .object({
+        name: z.string().trim().min(1),
+        deal: z.string().trim().min(1),
+        details: z.string().optional(),
+        locality: z.string().optional(),
+        logo: image().optional(),
+        link: z.url({ protocol: /^https$/ }).regex(/^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z][A-Za-z0-9-]*([\/?#]\S*)?$/).optional(),
+        order: z.number().int().positive().optional(),
+      })
+      .strict()),
+});
+
 const faq = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/faq" }),
   schema: draftable(z
@@ -347,6 +363,7 @@ export const collections = {
   committee,
   speakers,
   sponsors,
+  partners,
   faq,
   hotlines,
   posts,

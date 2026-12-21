@@ -26,6 +26,17 @@ export async function getSponsors(slug: string) {
     .map(({ name, logo, _sys }) => ({ name: name ?? '', logo: photoUrl(logo), edited: _sys.filename === slug }));
 }
 
+export async function getPartners(slug: string) {
+  const edited = await requestWithMetadata(client.queries.partners({ relativePath: `${slug}.md` }), primary);
+  const { data } = await client.queries.partnersConnection(all);
+  return withEdited(data.partnersConnection.edges, slug, edited.data.partners)
+    .map(({ name, deal, details, locality, logo, link, order, _sys }) => ({
+      name: name ?? '', deal: deal ?? '', details: details || undefined, locality: locality || undefined,
+      logo: photoUrl(logo), link: /^https?:\/\//i.test(link ?? '') ? link : undefined, order: order ?? undefined,
+      edited: _sys.filename === slug,
+    }));
+}
+
 /** With a slug the issue is being edited; without one, the coming-soon line is. */
 export async function getMagazine(slug: string) {
   const noticeQuery = client.queries.notice({ relativePath: 'magazine.json' });
@@ -51,6 +62,7 @@ type Collection = typeof collections[number];
 export async function getPreview(collection: string, slug: string) {
   if (collection === 'magazine') return { slug: 'magazine', ...await getMagazine(slug) };
   if (collection === 'sponsors') return { slug: 'sponsors-intro', sponsors: await getSponsors(slug) };
+  if (collection === 'partners' && slug) return { slug: 'partners', partners: await getPartners(slug) };
   if (!collections.includes(collection as Collection) || !slug) return;
   const extension = collection === 'home' || collection === 'plans' ? 'json' : 'md';
   const query = client.queries[collection as Collection]({ relativePath: `${slug}.${extension}` });
