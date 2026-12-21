@@ -16,6 +16,4 @@ order: 14
 
 6. Translation Volunteer: If you are proficient in multiple languages, you can volunteer to assist with translating written materials, website content, or social media posts. The time commitment for translation work typically depends on the volume and urgency of translation requests.
 
-Volunteer Application Form:
-
-https://www.empowhersydney.com/volunteer
+[Volunteer Application Form](/volunteer)

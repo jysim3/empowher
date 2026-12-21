@@ -18,4 +18,4 @@ const Volunteer = volunteer.Content;
     </article>
   ))}
 </div></section>
-<section class="section org-prose"><h2>{volunteer.data.label}</h2><Volunteer {...volunteer.props} /><p><a class="text-link" href="https://www.empowhersydney.com/volunteer">Volunteer application</a></p></section>
+<section class="section org-prose"><h2>{volunteer.data.label}</h2><Volunteer {...volunteer.props} /><p><a class="text-link" href={withBase('/volunteer')}>Volunteer application</a></p></section>
