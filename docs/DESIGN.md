@@ -200,6 +200,8 @@ Content is one column up to 1240px with a 40px side gutter (20px on phones). Sec
 | `/events` | Page heading, then date rows. |
 | `/membership` | The three plans as ruled columns; each "Join" links to the Wix plan checkout. |
 | `/women`, `/women/[slug]` | Portrait grid in the women section's style; a profile is a large portrait plus her details. |
+| `/volunteer` | Intro, then the volunteer application in one column on a blush panel opened by the ink rule (white input boxes; the Contact form uses the same panel), with numbered sections and a single filled Submit button. |
+| `/keynote-speaker` | Intro, then the keynote speaker application in one column on the same blush panel, with numbered sections, optional image uploads and a single filled Submit button. |
 | Other pages | The same heading sizes, 18px text, section spacing and bands; no cover. |
 
 ## Assets

@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import OrgIntro from '../components/OrgIntro.astro';
+import SiteForm from '../components/SiteForm.astro';
+import { volunteerForm } from '../data/forms';
+
+const title = 'Volunteer application';
+---
+<Layout title={`${title} · EmpowHER Sydney`} description={title}>
+  <OrgIntro title={title} label="Get involved" />
+  <div class="section site-form-content"><SiteForm form={volunteerForm} /></div>
+</Layout>
